@@ -18,6 +18,7 @@ EXCLUDE_DIRS = {
     ".pytest_cache",
     ".ruff_cache",
     "dist",
+    "build",
     "sandbox",
 }
 
