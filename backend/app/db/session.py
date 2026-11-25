@@ -31,6 +31,12 @@ def create_engine_and_sessionmaker(db_url: str | None = None):
     kwargs = {"echo": False, "future": True}
     if url.startswith("sqlite"):
         kwargs["poolclass"] = NullPool
+        # Ensure parent directory exists for file-backed SQLite URLs
+        if ":///" in url:
+            raw_db_path = url.split(":///", 1)[1].split("?", 1)[0]
+            if raw_db_path and raw_db_path != ":memory:":
+                from pathlib import Path
+                Path(raw_db_path).parent.mkdir(parents=True, exist_ok=True)
     engine = create_async_engine(url, **kwargs)
     if url.startswith("sqlite"):
         event.listen(engine.sync_engine, "connect", _configure_sqlite_pragmas)

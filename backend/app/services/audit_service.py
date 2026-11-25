@@ -82,7 +82,8 @@ async def verify_audit_chain(session: AsyncSession) -> dict[str, Any]:
                 "reason": "prev_hash mismatch",
             }
         ts = ensure_utc(row.ts_utc)
-        assert ts is not None
+        if ts is None:
+            raise RuntimeError("AuditLog row missing ts_utc")
         ts_iso = ts.replace(microsecond=0).isoformat()
         recomputed = compute_audit_hash(
             row.prev_hash,

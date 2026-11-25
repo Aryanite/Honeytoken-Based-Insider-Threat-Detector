@@ -64,7 +64,8 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     alert_threshold = float(corr_cfg.get("alert_threshold_score", 25.0))
 
     now = ensure_utc(payload.source_ts) if payload.synthetic and payload.source_ts else utc_now()
-    assert now is not None
+    if now is None:
+        raise RuntimeError("Failed to determine UTC timestamp")
     event_id = str(uuid4())
 
     clean_identity = sanitize_log_value(payload.identity, 128)
@@ -125,7 +126,8 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
         if ev_row.id == event_id:
             current_norm = ne
 
-    assert current_norm is not None
+    if current_norm is None:
+        raise RuntimeError("Ingested event not found in history query")
 
     matches = evaluate_all_rules(current_norm, history_norm, rules_cfg, default_cfg)
 
@@ -144,8 +146,7 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     incident: Incident | None = None
     if candidate_incident is not None:
         last_seen = ensure_utc(candidate_incident.last_seen_utc)
-        assert last_seen is not None
-        if events_correlate(last_seen, now, incident_window_minutes=incident_window):
+        if last_seen is not None and events_correlate(last_seen, now, incident_window_minutes=incident_window):
             incident = candidate_incident
 
     prior_stmt = select(Incident.id).where(Incident.identity == stored_identity)

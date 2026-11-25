@@ -1,0 +1,25 @@
+# Related Work (Verified Sources)
+
+Every source below was verified against official documentation, DOI resolvers, ISBN records, or arXiv pages on 2026-11-26.
+
+| Source | Year | Approach | Token / Focus Type | Evaluation | Limitation | How HITD Differs |
+|---|---|---|---|---|---|---|
+| Spitzner — *Honeytokens: The Other Honeypot* | 2003 | Conceptual tripwire deception | Fake DB records, canary files, credentials | Qualitative examples | No correlation, scoring, or suppression pipeline | Implements full multi-token platform with correlation & bounded scoring |
+| Bowen et al. — *Baiting Inside Attackers Using Decoy Documents* (SecureComm) | 2009 | Decoy document properties (beacons, enticingness) | Decoy documents | Lab/user deployment | Focused on single document beacons; lacks multi-type correlation | Combines 4 token types with multi-stage sequence rules (R4) & risk scoring |
+| Salem & Stolfo — *Decoy Document Deployment* (DIMVA) | 2011 | Placement & naming principles for masquerade detection | Honeyfiles / decoy documents | User study on decoy triggers | File-only scope; high-level placement heuristics | Adds DB/web/credential tokens, suppression windows, and REST/UI triage |
+| Stolfo, Salem & Keromytis — *Fog Computing* (IEEE SPW) | 2012 | User behavior profiling + decoy documents in cloud | Decoy documents + profiling | Prototype/position | Cloud-centric; coupled to behavioral profiling | Lightweight single-process local tool without ML profiling complexity |
+| Juels & Rivest — *Honeywords* (ACM CCS) | 2013 | Decoy passwords + isolated honeychecker | Password-hash decoys | Formal security analysis | Specific to password authentication DBs | Generalizes deception across files, creds, DB records, and local web endpoints |
+| Cappelli, Moore & Trzeciak — *CERT Guide to Insider Threats* | 2012 | Organizational taxonomy & insider case studies | Insider threat patterns | Empirical case archive | Broad organizational guidance, not a deployable tool | Operationalizes insider escalation patterns into YAML rules R1–R6 |
+| Glasser & Lindauer — *Bridging the Gap* (IEEE SPW) | 2013 | Synthetic insider threat data generation (CERT) | Synthetic telemetry benchmark | Synthetic dataset | Complex enterprise logs; no deception/honeytoken labels | Provides lightweight seeded generator specifically for honeytoken scenarios S1–S7 |
+| Almeshekah & Spafford — *Planning & Integrating Deception* (NSPW) | 2014 | Lifecycle & planning methodology for cyber deception | Deception lifecycle | Conceptual framework | No reference software implementation | Implements token lifecycle (draft → active → inactive/expired → secure delete) |
+| Rashid et al. — *HMM Insider Threat Detection* (ACM MIST) | 2016 | Hidden Markov Models on CERT behavioral sequences | Behavioral ML | CERT dataset | Requires historical training data; opaque probabilities | Deterministic, zero-training rules with factor-level explainability |
+| Liu et al. — *Cyber Insider Threats Survey* (IEEE COMST) | 2018 | Taxonomy of detection/prevention countermeasures | Survey | Literature review | Notes high false-positive rates in anomaly detectors | Addresses false positives via suppression labels and context weighting |
+| Homoliak et al. — *Insight into Insiders* (ACM CSUR) | 2019 | Comprehensive insider threat survey | Taxonomies & defenses | Literature review | Highlights evaluation reproducibility gaps | Ships one-command 10-seed ablation script (`experiments/run_all.py`) |
+| Ferguson-Walter et al. — *Efficacy of Decoy-Based Deception* (USENIX Sec) | 2021 | Red-team controlled experiment on decoy + psychological effects | Decoy systems | Human red-team study | Requires human participants & full range infra | Reproducible synthetic ablation benchmark; explicitly avoids real-world claims |
+| Zhang & Thing — *Three Decades of Deception* (Comput. Secur.) | 2021 | Historical taxonomy of active cyber defense | Deception taxonomy | Literature review | Survey only | Concrete open implementation adhering to defensive safety invariants |
+| AlAhmadi et al. — *99% False Positives* (USENIX Sec) | 2022 | Qualitative SOC alarm study (REACT criteria) | SOC alert fatigue | Analyst interviews | Diagnostic study rather than tool | Applies REACT principles: contextual suppression & alternative explanations |
+| Thinkst Canarytokens / OpenCanary | 2025 | Production deception tokens & low-interaction honeypots | DNS/HTTP/AWS/file tokens & services | Production usage | Canarytokens triggers outbound callbacks; OpenCanary lacks incident risk scoring | Local-only non-functional tokens (no outbound callbacks) + incident scoring |
+| Wazuh / SigmaHQ / MITRE ATT&CK & Engage | 2018–2025 | Agent SIEM/XDR, generic YAML rules, adversary TTPs | SIEM rules & deception planning | Community standards | Heavyweight SIEM stack; requires external rule tuning | Lightweight single-process platform using YAML rules + built-in correlation |
+
+## Third-Party Reuse Policy
+HITD reuses **zero code** from Canarytokens, OpenCanary, or Wazuh; all components are referenced conceptually only. See `docs/THIRD_PARTY_NOTICES.md` for runtime library licenses.

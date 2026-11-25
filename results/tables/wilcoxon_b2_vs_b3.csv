@@ -1,0 +1,6 @@
+metric,b2_mean,b3_mean,wilcoxon_stat,p_value,effect_size_dz
+f1,0.6701,1.0,0.0,0.001953,22.3259
+precision,0.6149,1.0,0.0,0.001953,14.9796
+balanced_accuracy,0.6589,1.0,0.0,0.001953,16.1297
+false_alerts,23.0,0.0,0.0,0.001953,-8.1317
+alerts_per_1k_events,428.9562,394.9368,0.0,0.001953,-2.5401

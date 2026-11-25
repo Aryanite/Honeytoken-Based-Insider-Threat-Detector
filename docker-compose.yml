@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HITD_ENV: development
+      HITD_JWT_SECRET: ${HITD_JWT_SECRET:-CHANGE_ME_DEV_ONLY_MINIMUM_32_BYTES_LONG}
+      HITD_PSEUDONYMIZE_KEY: ${HITD_PSEUDONYMIZE_KEY:-CHANGE_ME_HMAC_KEY_FOR_PSEUDONYMIZATION}
+      HITD_DEFAULT_ADMIN_USER: ${HITD_DEFAULT_ADMIN_USER:-admin}
+      HITD_DEFAULT_ADMIN_PASSWORD: ${HITD_DEFAULT_ADMIN_PASSWORD:-ChangeMeNow123!}
+    volumes:
+      - ./sandbox:/app/sandbox
+      - hitd_data:/app/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+
+volumes:
+  hitd_data:

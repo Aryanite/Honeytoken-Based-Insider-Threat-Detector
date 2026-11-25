@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -78,11 +77,21 @@ def get_settings() -> Settings:
     return Settings()
 
 
+_YAML_CACHE: dict[tuple[str, int], dict[str, Any]] = {}
+
+
 def load_yaml_config(filename: str, config_dir: Path | None = None) -> dict[str, Any]:
     base = config_dir or Path(get_settings().config_dir)
     path = base / filename
     if not path.exists():
         return {}
+    mtime = path.stat().st_mtime_ns
+    key = (str(path), mtime)
+    cached = _YAML_CACHE.get(key)
+    if cached is not None:
+        return cached
     with path.open("r", encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
-    return data if isinstance(data, dict) else {}
+    parsed = data if isinstance(data, dict) else {}
+    _YAML_CACHE[key] = parsed
+    return parsed
