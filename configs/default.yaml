@@ -1,0 +1,25 @@
+app:
+  name: "Honeytoken Insider Threat Detector"
+  version: "0.1.0"
+  environment: "development"
+
+privacy:
+  pseudonymize: false
+  retention_days: 90
+
+monitoring:
+  sandbox_roots:
+    - "./sandbox"
+  watcher_identity: "local-fs-collector"
+  watcher_host_id: "localhost"
+
+correlation:
+  incident_window_minutes: 60
+  dedupe_window_minutes: 10
+  alert_threshold_score: 20.0
+
+working_hours:
+  timezone: "UTC"
+  start_hour: 8
+  end_hour: 18
+  workdays: [0, 1, 2, 3, 4] # Monday=0 .. Friday=4

@@ -1,0 +1,22 @@
+# Ignore environment, caches, DB files, and build outputs
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+dist/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env
+.env.local
+sandbox/
+*.log
+.DS_Store
+Thumbs.db

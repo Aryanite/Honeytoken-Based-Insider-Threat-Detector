@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hitd-backend"
+version = "0.1.0"
+description = "Honeytoken Insider Threat Detector (HITD) backend API and detection pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "pydantic-settings>=2.3.0,<3.0.0",
+    "sqlalchemy>=2.0.30,<3.0.0",
+    "aiosqlite>=0.20.0,<1.0.0",
+    "alembic>=1.13.0,<2.0.0",
+    "pyyaml>=6.0.1,<7.0.0",
+    "watchdog>=4.0.0,<7.0.0",
+    "pyjwt>=2.9.0,<3.0.0",
+    "argon2-cffi>=23.1.0,<26.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "python-multipart>=0.0.9,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+    "bandit>=1.7.9",
+    "pip-audit>=2.7.3",
+]
+eval = [
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "matplotlib>=3.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = []

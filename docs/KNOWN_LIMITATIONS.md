@@ -1,0 +1,11 @@
+# Known Limitations (HITD)
+
+Running log of architectural, OS, evaluation, and security limitations (Rule 9).
+
+1. **OS File Read Detection (`watchdog`)**: On Windows (`ReadDirectoryChangesW`) and macOS (`FSEvents`), `watchdog` reports create/modify/move/delete events reliably, whereas file `read`/`open` detection without modification is not guaranteed. Even on Linux `inotify`, `watchdog` primarily surfaces `opened`/`closed`/`modified`/`moved`/`deleted` depending on library version and kernel hooks; `IN_ACCESS` (read) is noisy or unmapped in standard `watchdog` handlers. Real read-level telemetry requires OS audit subsystems (`auditd`, `fanotify`, eBPF, or Windows SACL), which are explicitly out of scope for MVP.
+2. **Per-User Attribution on Filesystem Events**: `watchdog` does not report the OS user UID/PID that touched a file. In MVP, the `file_watcher` collector attributes events to the collector's configured identity or deployment-directory mapping. External collectors, the DB wrapper, the web decoy, and the simulator pass explicit `identity` fields via the ingestion API.
+3. **Synthetic Evaluation Circularity**: The synthetic generator, the 7 evaluation scenarios (S1–S7), and the 6 detection rules (R1–R6) are authored by the same team. Reported detection metrics reflect synthetic scenario behavior and **do not** establish real-world organizational effectiveness.
+4. **Heuristic Confidence & Scoring**: The bounded 0–100 risk score and coarse `low`/`medium`/`high` confidence labels are deterministic heuristics, not calibrated probabilities.
+5. **Single-Process / Single-Host Scope**: Using SQLite (WAL) and an in-process `asyncio.Queue` keeps deployment simple, but limits horizontal scaling and assumes one local API server process.
+6. **Out-of-Scope Integrations**: Email/SIEM connectors, multi-tenancy, Wazuh/OpenCanary/Canarytokens live integration, and ML anomaly detection are excluded from MVP and documented as future work.
+7. **LaTeX Availability on Build Host**: `pdflatex` and `pandoc` are not installed on the current Windows host (`2026-11-26`). `paper/main.tex` and `paper/references.bib` follow standard `IEEEtran`, while `paper/paper.pdf` will be generated via an IEEE two-column HTML/CSS print pipeline using headless Chrome/Edge (per §10 fallback provision) unless a LaTeX distribution is available.

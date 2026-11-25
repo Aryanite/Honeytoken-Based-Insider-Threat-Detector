@@ -1,0 +1,67 @@
+rules:
+  R1_direct_touch:
+    enabled: true
+    name: "Direct Touch of Active Token"
+    severity: "low"
+    description: "Any interaction with an active honeytoken emits a low-severity base hit."
+
+  R2_repeated_touch:
+    enabled: true
+    name: "Repeated Touch of Same Token"
+    severity: "medium"
+    min_count: 3
+    window_minutes: 10
+    description: "Same token touched at least min_count times within window_minutes."
+
+  R3_multi_token:
+    enabled: true
+    name: "Multi-Token Touch by Same Identity"
+    severity: "high"
+    min_distinct_tokens: 2
+    window_minutes: 30
+    description: "Same identity interacts with at least min_distinct_tokens distinct tokens within window_minutes."
+
+  R4_suspicious_sequence:
+    enabled: true
+    name: "Suspicious Multi-Stage Sequence"
+    severity: "critical"
+    window_minutes: 60
+    sequences:
+      - ["file_decoy", "credential_file", "db_decoy"]
+      - ["file_decoy", "credential_file", "web_decoy"]
+      - ["credential_file", "db_decoy"]
+      - ["credential_file", "web_decoy"]
+    description: "Ordered progression across token categories indicating escalation or pivot."
+
+  R5_off_hours_or_unusual_host:
+    enabled: true
+    name: "Off-Hours or Unusual Host Context"
+    severity: "medium"
+    check_off_hours: true
+    check_unusual_host: true
+    known_hosts_by_identity:
+      alice: ["ws-alice-01"]
+      bob: ["ws-bob-02"]
+      backup-svc: ["srv-backup-01"]
+    description: "Token touch outside configured working hours or from an unexpected host."
+
+  R6_enumeration:
+    enabled: true
+    name: "Rapid Token Enumeration"
+    severity: "high"
+    min_distinct_tokens: 5
+    window_seconds: 60
+    description: "Rapidly touching or scanning many distinct tokens within a short burst window."
+
+suppression:
+  allowlisted_identities:
+    - "backup-svc"
+    - "vuln-scanner"
+  allowlisted_hosts:
+    - "srv-backup-01"
+  authorized_windows: []
+  # Example entry:
+  # - name: "Red team exercise"
+  #   start_utc: "2026-11-26T00:00:00Z"
+  #   end_utc: "2026-11-26T04:00:00Z"
+  #   identities: ["redteam-01"]

@@ -1,0 +1,72 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Honeytoken-Based Insider Threat Detection Through Event Correlation and Context-Aware Risk Scoring: A Lightweight, Explainable Platform}
+
+\author{\IEEEauthorblockN{HITD Project Team}
+\IEEEauthorblockA{Department of Computer Science and Security\\
+Local Research Evaluation Artifact\\
+November 2026}}
+
+\maketitle
+
+\begin{abstract}
+% Drafted incrementally; final numbers will be populated strictly from M6 results/.
+Insider threats pose persistent detection challenges because authorized users operate inside perimeter defenses using legitimate credentials. Honeytokens offer high-signal deception telemetry, yet raw token triggers in isolation often suffer from alert fatigue caused by automated scanners, backups, and accidental touches, while lacking structured incident context. We present the Honeytoken Insider Threat Detector (HITD), a lightweight, explainable, single-process platform supporting four synthetic non-functional token types (file decoys, credential files, database decoy records, and local web decoys), deterministic YAML-configured detection rules, sliding-window incident correlation, and bounded additive context-aware risk scoring. Evaluated across seven synthetic scenarios and four ablation baselines over ten random seeds, HITD demonstrates how incident correlation and contextual suppression reduce false alert volume while preserving detection coverage. All synthetic evaluation limitations, label circularity, and OS-level attribution constraints are explicitly reported.
+\end{abstract}
+
+\begin{IEEEkeywords}
+honeytokens, insider threat detection, deception technology, event correlation, explainable risk scoring, ablation study
+\end{IEEEkeywords}
+
+\section{Introduction}
+% TODO (M0-M2): Expand motivation, insider threat detection gap, and bullet-list contributions.
+Insider threat detection remains difficult because malicious insiders leverage valid access rights, blending into normal operational telemetry. Deception-based controls such as honeytokens invert the detection asymmetry by placing synthetic artifacts that legitimate workflows have no operational reason to access.
+
+Our contributions are:
+\begin{itemize}
+    \item An integrated, lightweight, single-process honeytoken platform supporting four synthetic non-functional token types with strict safety validation and sandbox confinement.
+    \item A deterministic six-rule detection engine combined with sliding-window incident correlation and bounded, factor-explained context-aware risk scoring.
+    \item A reproducible synthetic evaluation harness across seven scenarios and four ablation levels (B0--B3) over ten random seeds.
+\end{itemize}
+
+\section{Background and Related Work}
+% TODO (M0-M2): Populate from verified references in references.bib.
+
+\section{Threat Model and Assumptions}
+% TODO (M2-M4): Summarize STRIDE-lite, trust boundaries, OS telemetry limits, evasion.
+
+\section{System Design}
+% TODO (M2-M4): Architecture, token types, safety invariant, ingestion, hash-chained audit log.
+
+\section{Detection, Correlation and Risk Scoring}
+% TODO (M2-M4): Formalize R1-R6, suppression, correlation window, and bounded scoring formula.
+
+\section{Experimental Setup}
+% TODO (M6): Generator, 7 scenarios S1-S7, ablation B0-B3, 10 seeds, metrics, hardware/software env.
+
+\section{Results}
+% TODO (M6): Populate exclusively from results/tables/*.csv and results/figures/*.png.
+
+\section{Discussion, Threats to Validity and Limitations}
+% TODO (M6-M8): Synthetic data, label circularity, same-team rule/scenario authorship, OS attribution, decoy evasion.
+
+\section{Security and Privacy Considerations}
+% TODO (M7): RBAC, HMAC collector auth, path traversal, credential safety, pseudonymization, retention.
+
+\section{Conclusion and Future Work}
+% TODO (M8): Summarize measured results and out-of-scope future extensions (auditd/fanotify/eBPF, SIEM).
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
