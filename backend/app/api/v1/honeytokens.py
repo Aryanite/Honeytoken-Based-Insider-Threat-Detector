@@ -1,20 +1,29 @@
-"""Honeytokens API router."""
+"""Honeytokens API router: CRUD, deployment, activation/deactivation, expiry, secure deletion."""
 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.collectors.db_decoy_wrapper import (
+    deactivate_db_decoys,
+    delete_db_decoys,
+    provision_db_decoy,
+    query_db_decoy,
+)
 from app.core.config import get_settings
+from app.core.time import ensure_utc, utc_now
 from app.db.models import Deployment, Honeytoken
 from app.db.session import get_db
 from app.schemas import DeploymentOut, DeployRequest, HoneytokenCreate, HoneytokenOut
-from app.tokens.deployer import deploy_file_artifact
-from app.tokens.generators import generate_file_decoy
+from app.tokens.deployer import deploy_file_artifact, secure_delete_artifact
+from app.tokens.generators import generate_token_artifact
 from app.tokens.safety import PathConfinementError, TokenSafetyError
 
 router = APIRouter(prefix="/honeytokens", tags=["honeytokens"])
@@ -26,6 +35,13 @@ _CATEGORY_SENSITIVITY = {
     "file_decoy": 2.0,
     "web_decoy": 1.5,
 }
+
+
+class DbDecoyQueryIn(BaseModel):
+    record_key: str
+    identity: str = "db-client"
+    host_id: str | None = "localhost"
+    synthetic: bool = False
 
 
 def _to_out(token: Honeytoken) -> HoneytokenOut:
@@ -45,6 +61,18 @@ def _to_out(token: Honeytoken) -> HoneytokenOut:
     )
 
 
+async def _unregister_fs_deployments(db: AsyncSession, token_id: str, request: Request) -> None:
+    registry = getattr(request.app.state, "watch_registry", None)
+    deps = (
+        await db.execute(select(Deployment).where(Deployment.token_id == token_id))
+    ).scalars().all()
+    for dep in deps:
+        if dep.target_type == "filesystem" and registry is not None:
+            registry.unregister(Path(dep.target_path))
+        dep.status = "deactivated"
+        dep.deactivated_at = utc_now()
+
+
 @router.post("", response_model=HoneytokenOut, status_code=status.HTTP_201_CREATED)
 async def create_honeytoken(
     payload: HoneytokenCreate,
@@ -54,8 +82,13 @@ async def create_honeytoken(
     sensitivity = _CATEGORY_SENSITIVITY.get(category, 2.0)
 
     try:
-        artifact = generate_file_decoy(payload.name, category=category, metadata=payload.metadata)
-    except TokenSafetyError as exc:
+        artifact = generate_token_artifact(
+            payload.name,
+            token_type=payload.token_type,
+            category=category,
+            metadata=payload.metadata,
+        )
+    except (TokenSafetyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     token = Honeytoken(
@@ -68,7 +101,7 @@ async def create_honeytoken(
         marker_id=artifact.marker_id,
         artifact_content=artifact.content,
         metadata_json=json.dumps(artifact.metadata),
-        expires_at=payload.expires_at,
+        expires_at=ensure_utc(payload.expires_at),
         created_by="system",
     )
     db.add(token)
@@ -79,8 +112,38 @@ async def create_honeytoken(
 
 @router.get("", response_model=list[HoneytokenOut])
 async def list_honeytokens(db: AsyncSession = Depends(get_db)) -> list[HoneytokenOut]:
-    rows = (await db.execute(select(Honeytoken).order_by(Honeytoken.created_at.desc()))).scalars().all()
+    rows = (
+        await db.execute(
+            select(Honeytoken)
+            .where(Honeytoken.status != "deleted")
+            .order_by(Honeytoken.created_at.desc())
+        )
+    ).scalars().all()
     return [_to_out(r) for r in rows]
+
+
+@router.post("/expire-sweep", response_model=dict)
+async def sweep_expired_tokens(request: Request, db: AsyncSession = Depends(get_db)) -> dict[str, int]:
+    now = utc_now()
+    rows = (
+        await db.execute(
+            select(Honeytoken).where(
+                Honeytoken.status == "active",
+                Honeytoken.expires_at.is_not(None),
+            )
+        )
+    ).scalars().all()
+    expired_count = 0
+    for tok in rows:
+        exp = ensure_utc(tok.expires_at)
+        if exp is not None and exp <= now:
+            tok.status = "expired"
+            await _unregister_fs_deployments(db, tok.id, request)
+            if tok.token_type == "db_decoy":
+                await deactivate_db_decoys(db, tok.id)
+            expired_count += 1
+    await db.commit()
+    return {"expired": expired_count}
 
 
 @router.post("/{token_id}/deploy", response_model=DeploymentOut, status_code=status.HTTP_201_CREATED)
@@ -91,34 +154,57 @@ async def deploy_honeytoken(
     db: AsyncSession = Depends(get_db),
 ) -> DeploymentOut:
     token = await db.get(Honeytoken, token_id)
-    if token is None:
+    if token is None or token.status == "deleted":
         raise HTTPException(status_code=404, detail="Honeytoken not found")
 
-    settings = get_settings()
-    try:
-        dest = deploy_file_artifact(
-            payload.target_path,
-            token.artifact_content,
-            sandbox_roots=settings.sandbox_root_paths,
-        )
-    except PathConfinementError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    exp = ensure_utc(token.expires_at)
+    if exp is not None and exp <= utc_now():
+        token.status = "expired"
+        await db.commit()
+        raise HTTPException(status_code=400, detail="Honeytoken is expired")
 
-    # Register BEFORE activating so initial file creation isn't misattributed if watched,
-    # wait: write happens above, so register immediately and keep active.
-    # Actually register before or after write? Registering after write prevents creation write from triggering a false alert!
-    registry = getattr(request.app.state, "watch_registry", None)
+    settings = get_settings()
     identity = payload.assigned_identity or "local-fs-collector"
-    if registry is not None:
-        st = dest.stat()
-        registry.register(dest, token.id, payload.host_id, identity, deploy_stat=(st.st_mtime_ns, st.st_size))
+
+    if token.token_type in ("file_decoy", "credential_file"):
+        try:
+            dest = deploy_file_artifact(
+                payload.target_path,
+                token.artifact_content,
+                sandbox_roots=settings.sandbox_root_paths,
+            )
+        except PathConfinementError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        registry = getattr(request.app.state, "watch_registry", None)
+        if registry is not None:
+            st = dest.stat()
+            registry.register(
+                dest, token.id, payload.host_id, identity, deploy_stat=(st.st_mtime_ns, st.st_size)
+            )
+        target_type = "filesystem"
+        target_path_str = str(dest)
+
+    elif token.token_type == "db_decoy":
+        meta = json.loads(token.metadata_json)
+        record_key = meta["record_key"]
+        await provision_db_decoy(db, token.id, token.marker_id, record_key, token.artifact_content)
+        target_type = "database"
+        target_path_str = f"db_decoy_records:{record_key}"
+
+    elif token.token_type == "web_decoy":
+        target_type = "web"
+        target_path_str = f"/decoy/{token.marker_id}"
+
+    else:
+        raise HTTPException(status_code=400, detail=f"Unsupported token_type: {token.token_type}")
 
     token.status = "active"
     dep = Deployment(
         id=str(uuid4()),
         token_id=token.id,
-        target_type="filesystem",
-        target_path=str(dest),
+        target_type=target_type,
+        target_path=target_path_str,
         host_id=payload.host_id,
         assigned_identity=identity,
         status="active",
@@ -127,3 +213,82 @@ async def deploy_honeytoken(
     await db.commit()
     await db.refresh(dep)
     return DeploymentOut.model_validate(dep)
+
+
+@router.post("/{token_id}/activate", response_model=HoneytokenOut)
+async def activate_honeytoken(token_id: str, db: AsyncSession = Depends(get_db)) -> HoneytokenOut:
+    token = await db.get(Honeytoken, token_id)
+    if token is None or token.status == "deleted":
+        raise HTTPException(status_code=404, detail="Honeytoken not found")
+    token.status = "active"
+    await db.commit()
+    await db.refresh(token)
+    return _to_out(token)
+
+
+@router.post("/{token_id}/deactivate", response_model=HoneytokenOut)
+async def deactivate_honeytoken(
+    token_id: str, request: Request, db: AsyncSession = Depends(get_db)
+) -> HoneytokenOut:
+    token = await db.get(Honeytoken, token_id)
+    if token is None or token.status == "deleted":
+        raise HTTPException(status_code=404, detail="Honeytoken not found")
+    token.status = "inactive"
+    await _unregister_fs_deployments(db, token.id, request)
+    if token.token_type == "db_decoy":
+        await deactivate_db_decoys(db, token.id)
+    await db.commit()
+    await db.refresh(token)
+    return _to_out(token)
+
+
+@router.delete("/{token_id}", response_model=dict)
+async def delete_honeytoken(
+    token_id: str, request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, object]:
+    token = await db.get(Honeytoken, token_id)
+    if token is None or token.status == "deleted":
+        raise HTTPException(status_code=404, detail="Honeytoken not found")
+
+    settings = get_settings()
+    deps = (
+        await db.execute(select(Deployment).where(Deployment.token_id == token.id))
+    ).scalars().all()
+    files_wiped = 0
+    registry = getattr(request.app.state, "watch_registry", None)
+    for dep in deps:
+        if dep.target_type == "filesystem":
+            if registry is not None:
+                registry.unregister(Path(dep.target_path))
+            try:
+                if secure_delete_artifact(dep.target_path, sandbox_roots=settings.sandbox_root_paths):
+                    files_wiped += 1
+            except PathConfinementError:
+                pass
+        dep.status = "deleted"
+        dep.deactivated_at = utc_now()
+
+    if token.token_type == "db_decoy":
+        await delete_db_decoys(db, token.id)
+
+    token.status = "deleted"
+    token.artifact_content = ""
+    await db.commit()
+    return {"deleted": token_id, "files_wiped": files_wiped}
+
+
+@router.post("/db-decoy/query", response_model=dict)
+async def trigger_db_decoy_query(
+    payload: DbDecoyQueryIn, db: AsyncSession = Depends(get_db)
+) -> dict[str, object]:
+    """Local wrapper endpoint demonstrating parameterized DB decoy query detection."""
+    rec, ingest_res = await query_db_decoy(
+        db,
+        payload.record_key,
+        identity=payload.identity,
+        host_id=payload.host_id,
+        synthetic=payload.synthetic,
+    )
+    if rec is None or ingest_res is None:
+        return {"found": False}
+    return {"found": True, "record_key": rec.record_key, "ingest": ingest_res.model_dump()}

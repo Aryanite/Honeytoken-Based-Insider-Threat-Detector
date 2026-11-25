@@ -8,6 +8,7 @@ from fastapi import Request
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -27,7 +28,10 @@ def _configure_sqlite_pragmas(dbapi_conn, _connection_record) -> None:
 
 def create_engine_and_sessionmaker(db_url: str | None = None):
     url = db_url or get_settings().db_url
-    engine = create_async_engine(url, echo=False, future=True)
+    kwargs = {"echo": False, "future": True}
+    if url.startswith("sqlite"):
+        kwargs["poolclass"] = NullPool
+    engine = create_async_engine(url, **kwargs)
     if url.startswith("sqlite"):
         event.listen(engine.sync_engine, "connect", _configure_sqlite_pragmas)
     session_maker = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)

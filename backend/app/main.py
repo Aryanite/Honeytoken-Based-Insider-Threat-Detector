@@ -11,7 +11,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
+from app.collectors.db_decoy_wrapper import DbDecoyRecord  # noqa: F401
 from app.collectors.file_watcher import FileWatcherService, SandboxWatchRegistry
+from app.collectors.web_decoy import router as web_decoy_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging, sanitize_log_value
 from app.core.time import utc_now
@@ -93,6 +95,7 @@ def create_app() -> FastAPI:
         }
 
     application.include_router(api_router, prefix="/api/v1")
+    application.include_router(web_decoy_router)
     return application
 
 

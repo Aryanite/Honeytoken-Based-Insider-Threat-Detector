@@ -10,7 +10,7 @@ _FORBIDDEN_REAL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("aws_access_key", re.compile(r"\bAKIA(?!HITDFAKE)[0-9A-Z]{16}\b")),
     ("github_pat", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("slack_token", re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b")),
-    ("private_key_header", re.compile(r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+    ("private_key_header", re.compile(r"-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
     ("stripe_live_key", re.compile(r"\bsk_live_[0-9a-zA-Z]{16,}\b")),
     ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z\-_]{30,}\b")),
 ]
@@ -31,7 +31,7 @@ class PathConfinementError(ValueError):
     """Raised when a deployment target path escapes configured sandbox roots."""
 
 
-def assert_token_content_safe(content: str) -> None:
+def assert_token_content_safe(content: str, forbidden_secrets: list[str] | None = None) -> None:
     """Validate that generated token content has zero real-credential or live-domain patterns."""
     for label, pattern in _FORBIDDEN_REAL_PATTERNS:
         if pattern.search(content):
@@ -41,6 +41,10 @@ def assert_token_content_safe(content: str) -> None:
         host = match.group(1).lower()
         if not any(host == d or host.endswith(d) for d in _ALLOWED_DOMAINS):
             raise TokenSafetyError(f"Token content references non-reserved domain: {host}")
+
+    for secret in forbidden_secrets or []:
+        if secret and secret in content:
+            raise TokenSafetyError("Token content leaked internal management secret")
 
 
 def resolve_confined_sandbox_path(target_path: str, sandbox_roots: list[Path]) -> Path:
@@ -59,18 +63,18 @@ def resolve_confined_sandbox_path(target_path: str, sandbox_roots: list[Path]) -
     resolved_roots = [r.resolve() for r in sandbox_roots]
 
     if not candidate.is_absolute():
-        # Anchor relative paths to the first configured sandbox root.
         candidate_path = resolved_roots[0] / candidate
     else:
         candidate_path = candidate
 
-    # Walk parents to detect symlinks pointing outside sandbox roots even before file exists
     resolved = candidate_path.resolve()
     for root in resolved_roots:
         try:
             resolved.relative_to(root)
             if resolved == root:
-                raise PathConfinementError("Target path must name a file inside sandbox root, not the root itself")
+                raise PathConfinementError(
+                    "Target path must name a file inside sandbox root, not the root itself"
+                )
             return resolved
         except ValueError:
             continue

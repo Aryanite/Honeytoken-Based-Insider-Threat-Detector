@@ -16,3 +16,10 @@ Every reference cited in `paper/references.bib` and `docs/RELATED_WORK.md` is ve
 | `almeshekah2014planning` | Planning and Integrating Deception into Computer Security Defenses (Almeshekah & Spafford, NSPW 2014) | https://doi.org/10.1145/2683467.2683482 | 2026-11-26 | VERIFIED |
 | `cappelli2012cert` | The CERT Guide to Insider Threats (Cappelli, Moore, Trzeciak, 2012) | ISBN 978-0321812575 (CMU SEI / Addison-Wesley) | 2026-11-26 | VERIFIED |
 | `salem2011decoy` | Decoy Document Deployment for Effective Masquerade Attack Detection (Salem & Stolfo, DIMVA 2011) | https://doi.org/10.1007/978-3-642-22424-9_3 | 2026-11-26 | VERIFIED |
+| `liu2018survey` | Detecting and Preventing Cyber Insider Threats: A Survey (Liu et al., IEEE COMST 2018) | https://doi.org/10.1109/COMST.2018.2800740 | 2026-11-26 | VERIFIED |
+| `glasser2013bridging` | Bridging the Gap: A Pragmatic Approach to Generating Insider Threat Data (Glasser & Lindauer, IEEE SPW 2013) | https://doi.org/10.1109/SPW.2013.37 | 2026-11-26 | VERIFIED |
+| `stolfo2012fog` | Fog Computing: Mitigating Insider Data Theft Attacks in the Cloud (Stolfo et al., IEEE SPW 2012) | https://doi.org/10.1109/SPW.2012.19 | 2026-11-26 | VERIFIED |
+| `lu2020deception` | Cyber Deception for Computer and Network Security: Survey and Challenges (Lu et al., arXiv:2007.14497) | https://arxiv.org/abs/2007.14497 | 2026-11-26 | VERIFIED |
+| `zhang2021deception` | Three Decades of Deception Techniques in Active Cyber Defense (Zhang & Thing, Computers & Security 2021) | https://doi.org/10.1016/j.cose.2021.102288 | 2026-11-26 | VERIFIED |
+| `provos2007virtual` | Virtual Honeypots: From Botnet Tracking to Intrusion Detection (Provos & Holz, 2007) | ISBN 978-0321336323 | 2026-11-26 | VERIFIED |
+| `valeur2004correlation` | A Comprehensive Approach to Intrusion Detection Alert Correlation (Valeur et al., IEEE TDSC 2004) | https://doi.org/10.1109/TDSC.2004.21 | 2026-11-26 | VERIFIED |
