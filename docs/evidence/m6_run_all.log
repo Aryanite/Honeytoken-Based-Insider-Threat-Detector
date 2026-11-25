@@ -1,0 +1,658 @@
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=low score=32.6 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=low score=32.6 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=low score=32.6 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=low score=32.6 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=low score=32.6 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=low score=32.6 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=low score=32.6 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=low score=32.6 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=low score=32.6 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=low score=32.6 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=low score=32.6 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=low score=32.6 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=low score=32.6 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=low score=32.6 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=low score=32.6 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=low score=32.6 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=low score=32.6 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=low score=32.6 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=low score=32.6 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=low score=32.6 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Low)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=medium score=50.8 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=medium score=50.8 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=medium score=50.8 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=medium score=50.8 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=medium score=50.8 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=medium score=50.8 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=medium score=50.8 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=medium score=50.8 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=medium score=50.8 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=medium score=50.8 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=medium score=50.8 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=medium score=50.8 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=medium score=50.8 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=medium score=50.8 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=medium score=50.8 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=medium score=50.8 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=medium score=50.8 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=medium score=50.8 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=medium score=50.8 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=medium score=50.8 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=medium score=59.0 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=medium score=59.0 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=medium score=59.0 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=medium score=59.0 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=medium score=59.0 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=medium score=59.0 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=medium score=59.0 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=medium score=59.0 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=medium score=59.0 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=medium score=59.0 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=medium score=59.0 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=medium score=59.0 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=medium score=59.0 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=medium score=59.0 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=medium score=59.0 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=medium score=59.0 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=medium score=59.0 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=medium score=59.0 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=medium score=59.0 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=medium score=59.0 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Medium)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=high score=66.7 identity=bench-user-0 title=Honeytoken activity on Bench Doc (High)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=high score=66.7 identity=bench-user-1 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=high score=66.7 identity=bench-user-2 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=high score=66.7 identity=bench-user-3 title=Honeytoken activity on Bench Doc (High)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=high score=66.7 identity=bench-user-4 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=high score=66.7 identity=bench-user-5 title=Honeytoken activity on Bench Doc (High)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=high score=66.7 identity=bench-user-6 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=high score=66.7 identity=bench-user-7 title=Honeytoken activity on Bench Doc (High)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=high score=66.7 identity=bench-user-8 title=Honeytoken activity on Bench Doc (High)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=high score=66.7 identity=bench-user-9 title=Honeytoken activity on Bench Doc (High)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=high score=66.7 identity=bench-user-10 title=Honeytoken activity on Bench Doc (High)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=high score=66.7 identity=bench-user-11 title=Honeytoken activity on Bench Doc (High)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=high score=66.7 identity=bench-user-12 title=Honeytoken activity on Bench Doc (High)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=high score=66.7 identity=bench-user-13 title=Honeytoken activity on Bench Doc (High)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=high score=66.7 identity=bench-user-14 title=Honeytoken activity on Bench Doc (High)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=high score=66.7 identity=bench-user-15 title=Honeytoken activity on Bench Doc (High)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=high score=66.7 identity=bench-user-16 title=Honeytoken activity on Bench Doc (High)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=high score=66.7 identity=bench-user-17 title=Honeytoken activity on Bench Doc (High)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=high score=66.7 identity=bench-user-18 title=Honeytoken activity on Bench Doc (High)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=high score=66.7 identity=bench-user-19 title=Honeytoken activity on Bench Doc (High)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=high score=73.0 identity=bench-user-0 title=Honeytoken activity on Bench Doc (High)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=high score=73.0 identity=bench-user-1 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=high score=73.0 identity=bench-user-2 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=high score=73.0 identity=bench-user-3 title=Honeytoken activity on Bench Doc (High)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=high score=73.0 identity=bench-user-4 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=high score=73.0 identity=bench-user-5 title=Honeytoken activity on Bench Doc (High)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=high score=73.0 identity=bench-user-6 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=high score=73.0 identity=bench-user-7 title=Honeytoken activity on Bench Doc (High)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=high score=73.0 identity=bench-user-8 title=Honeytoken activity on Bench Doc (High)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=high score=73.0 identity=bench-user-9 title=Honeytoken activity on Bench Doc (High)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=high score=73.0 identity=bench-user-10 title=Honeytoken activity on Bench Doc (High)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=high score=73.0 identity=bench-user-11 title=Honeytoken activity on Bench Doc (High)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=high score=73.0 identity=bench-user-12 title=Honeytoken activity on Bench Doc (High)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=high score=73.0 identity=bench-user-13 title=Honeytoken activity on Bench Doc (High)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=high score=73.0 identity=bench-user-14 title=Honeytoken activity on Bench Doc (High)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=high score=73.0 identity=bench-user-15 title=Honeytoken activity on Bench Doc (High)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=high score=73.0 identity=bench-user-16 title=Honeytoken activity on Bench Doc (High)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=high score=73.0 identity=bench-user-17 title=Honeytoken activity on Bench Doc (High)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=high score=73.0 identity=bench-user-18 title=Honeytoken activity on Bench Doc (High)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=high score=73.0 identity=bench-user-19 title=Honeytoken activity on Bench Doc (High)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=high score=78.0 identity=bench-user-0 title=Honeytoken activity on Bench Doc (High)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=high score=78.0 identity=bench-user-1 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=high score=78.0 identity=bench-user-2 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=high score=78.0 identity=bench-user-3 title=Honeytoken activity on Bench Doc (High)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=high score=78.0 identity=bench-user-4 title=Honeytoken activity on Bench Doc (High)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=high score=78.0 identity=bench-user-5 title=Honeytoken activity on Bench Doc (High)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=high score=78.0 identity=bench-user-6 title=Honeytoken activity on Bench Doc (High)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=high score=78.0 identity=bench-user-7 title=Honeytoken activity on Bench Doc (High)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=high score=78.0 identity=bench-user-8 title=Honeytoken activity on Bench Doc (High)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=high score=78.0 identity=bench-user-9 title=Honeytoken activity on Bench Doc (High)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=high score=78.0 identity=bench-user-10 title=Honeytoken activity on Bench Doc (High)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=high score=78.0 identity=bench-user-11 title=Honeytoken activity on Bench Doc (High)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=high score=78.0 identity=bench-user-12 title=Honeytoken activity on Bench Doc (High)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=high score=78.0 identity=bench-user-13 title=Honeytoken activity on Bench Doc (High)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=high score=78.0 identity=bench-user-14 title=Honeytoken activity on Bench Doc (High)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=high score=78.0 identity=bench-user-15 title=Honeytoken activity on Bench Doc (High)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=high score=78.0 identity=bench-user-16 title=Honeytoken activity on Bench Doc (High)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=high score=78.0 identity=bench-user-17 title=Honeytoken activity on Bench Doc (High)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=high score=78.0 identity=bench-user-18 title=Honeytoken activity on Bench Doc (High)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=high score=78.0 identity=bench-user-19 title=Honeytoken activity on Bench Doc (High)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=82.2 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=82.2 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=82.2 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=82.2 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=82.2 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=82.2 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=82.2 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=82.2 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=82.2 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=82.2 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=82.2 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=82.2 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=82.2 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=82.2 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=82.2 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=82.2 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=82.2 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=82.2 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=82.2 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=82.2 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=85.5 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=85.5 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=85.5 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=85.5 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=85.5 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=85.5 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=85.5 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=85.5 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=85.5 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=85.5 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=85.5 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=85.5 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=85.5 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=85.5 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=85.5 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=85.5 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=85.5 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=85.5 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=85.5 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=85.5 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=88.2 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=88.2 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=88.2 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=88.2 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=88.2 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=88.2 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=88.2 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=88.2 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=88.2 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=88.2 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=88.2 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=88.2 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=88.2 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=88.2 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=88.2 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=88.2 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=88.2 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=88.2 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=88.2 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=88.2 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=90.4 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=90.4 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=90.4 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=90.4 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=90.4 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=90.4 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=90.4 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=90.4 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=90.4 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=90.4 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=90.4 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=90.4 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=90.4 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=90.4 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=90.4 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=90.4 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=90.4 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=90.4 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=90.4 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=90.4 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=92.2 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=92.2 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=92.2 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=92.2 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=92.2 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=92.2 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=92.2 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=92.2 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=92.2 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=92.2 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=92.2 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=92.2 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=92.2 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=92.2 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=92.2 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=92.2 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=92.2 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=92.2 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=92.2 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=92.2 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=93.7 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=93.7 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=93.7 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=93.7 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=93.7 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=93.7 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=93.7 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=93.7 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=93.7 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=93.7 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=93.7 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=93.7 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=93.7 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=93.7 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=93.7 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=93.7 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=93.7 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=93.7 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=93.7 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=93.7 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=94.9 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=94.9 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=94.9 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=94.9 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=94.9 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=94.9 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=94.9 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=94.9 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=94.9 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=94.9 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=94.9 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=94.9 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=94.9 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=94.9 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=94.9 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=94.9 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=94.9 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=94.9 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=94.9 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=94.9 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=95.8 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=95.8 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=95.8 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=95.8 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=95.8 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=95.8 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=95.8 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=95.8 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=95.8 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=95.8 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=95.8 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=95.8 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=95.8 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=95.8 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=95.8 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=95.8 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=95.8 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=95.8 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=95.8 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=95.8 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=96.6 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=96.6 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=96.6 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=96.6 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=96.6 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=96.6 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=96.6 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=96.6 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=96.6 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=96.6 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=96.6 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=96.6 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=96.6 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=96.6 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=96.6 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=96.6 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=96.6 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=96.6 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=96.6 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=96.6 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=97.3 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=97.3 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=97.3 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=97.3 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=97.3 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=97.3 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=97.3 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=97.3 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=97.3 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=97.3 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=97.3 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=97.3 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=97.3 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=97.3 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=97.3 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=97.3 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=97.3 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=97.3 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=97.3 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=97.3 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=97.8 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=97.8 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=97.8 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=97.8 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=97.8 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=97.8 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=97.8 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=97.8 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=97.8 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=97.8 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=97.8 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=97.8 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=97.8 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=97.8 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=97.8 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=97.8 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=97.8 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=97.8 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=97.8 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=97.8 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=98.2 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=98.2 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=98.2 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=98.2 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=98.2 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=98.2 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=98.2 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=98.2 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=98.2 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=98.2 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=98.2 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=98.2 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=98.2 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=98.2 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=98.2 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=98.2 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=98.2 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=98.2 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=98.2 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=98.2 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=98.5 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=98.5 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=98.5 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=98.5 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=98.5 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=98.5 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=98.5 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=98.5 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=98.5 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=98.5 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=98.5 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=98.5 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=98.5 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=98.5 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=98.5 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=98.5 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=98.5 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=98.5 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=98.5 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=98.5 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=98.8 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=98.8 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=98.8 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=98.8 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=98.8 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=98.8 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=98.8 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=98.8 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=98.8 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=98.8 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=98.8 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=98.8 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=98.8 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=98.8 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=98.8 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=98.8 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=98.8 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=98.8 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=98.8 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=98.8 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=99.0 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=99.0 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=99.0 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=99.0 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=99.0 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=99.0 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=99.0 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=99.0 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=99.0 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=99.0 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=99.0 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=99.0 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=99.0 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=99.0 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=99.0 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=99.0 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=99.0 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=99.0 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=99.0 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=99.0 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=99.2 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=99.2 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=99.2 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=99.2 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=99.2 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=99.2 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=99.2 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=99.2 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=99.2 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=99.2 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=99.2 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=99.2 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=99.2 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=99.2 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=99.2 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=99.2 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=99.2 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=99.2 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=99.2 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=99.2 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=99.4 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=99.4 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=99.4 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=99.4 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=99.4 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=99.4 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=99.4 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=99.4 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=99.4 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=99.4 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=99.4 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=99.4 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=99.4 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=99.4 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=99.4 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=99.4 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=99.4 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=99.4 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=99.4 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=99.4 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=ff42c690-cb0e-43fe-831c-7f810fa51293 severity=critical score=99.5 identity=bench-user-0 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=8602ecf2-84f9-4d14-8503-943b08e6f21e severity=critical score=99.5 identity=bench-user-1 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bef70256-bc3f-4cb1-9c3d-1785f48bf3ef severity=critical score=99.5 identity=bench-user-2 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f3d98e96-7672-4e9b-a12c-276827730157 severity=critical score=99.5 identity=bench-user-3 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=2072428e-99ba-456d-ac69-ca7a2ce61846 severity=critical score=99.5 identity=bench-user-4 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=f83aa052-d5d2-4315-9b69-6c9aaefe9326 severity=critical score=99.5 identity=bench-user-5 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=77b92c3d-7975-4955-86a4-1aa89e45fef8 severity=critical score=99.5 identity=bench-user-6 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=bc9b511f-8e08-4ff4-ae0e-211988616b6c severity=critical score=99.5 identity=bench-user-7 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=9a445218-fa21-4ac5-aa9c-eebd97ad42fc severity=critical score=99.5 identity=bench-user-8 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=75416ced-552f-4836-b24d-72f17c28c70a severity=critical score=99.5 identity=bench-user-9 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=93118c99-1073-411a-8665-a9db850653fa severity=critical score=99.5 identity=bench-user-10 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=c580cb18-5d09-425d-ba38-0fde4df70da9 severity=critical score=99.5 identity=bench-user-11 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=a4390bf5-19d8-440e-8b28-847c33c32f1c severity=critical score=99.5 identity=bench-user-12 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=81e52cb0-29f1-4665-b704-7fd7f93e5ce0 severity=critical score=99.5 identity=bench-user-13 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=0e2285d7-6533-422c-8708-8ad7a5c28fd5 severity=critical score=99.5 identity=bench-user-14 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=822e8c7b-10a9-4523-89a7-ccddf82c3c8d severity=critical score=99.5 identity=bench-user-15 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=daa39025-4336-4b8e-a0f3-ffd8931ef50d severity=critical score=99.5 identity=bench-user-16 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=3a8b470c-e876-41dd-92be-caedbc0a93e9 severity=critical score=99.5 identity=bench-user-17 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=08e6cfed-2e43-45b6-8fc6-8fd531db2bec severity=critical score=99.5 identity=bench-user-18 title=Honeytoken activity on Bench Doc (Critical)
+ALERT id=71ba34dc-6a05-4b07-8fa4-16569cd2feab severity=critical score=99.5 identity=bench-user-19 title=Honeytoken activity on Bench Doc (Critical)
+{
+  "ablation_summary": [
+    {
+      "baseline": "B0",
+      "precision_mean": 0.475,
+      "precision_std": 0.0,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.6441,
+      "f1_std": 0.0,
+      "specificity_mean": 0.0,
+      "specificity_std": 0.0,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "pr_auc_mean": 0.3241,
+      "pr_auc_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0,
+      "alerts_per_1k_mean": 1000.0,
+      "alerts_per_1k_std": 0.0,
+      "dedupe_ratio_mean": 1.0,
+      "dedupe_ratio_std": 0.0,
+      "false_alerts_mean": 67.1,
+      "false_alerts_std": 3.0714,
+      "mean_ttd_mean": 1.0,
+      "mean_ttd_std": 0.0
+    },
+    {
+      "baseline": "B1",
+      "precision_mean": 0.9909,
+      "precision_std": 0.0287,
+      "recall_mean": 0.2632,
+      "recall_std": 0.0,
+      "f1_mean": 0.4158,
+      "f1_std": 0.0027,
+      "specificity_mean": 0.9976,
+      "specificity_std": 0.0075,
+      "balanced_accuracy_mean": 0.6304,
+      "balanced_accuracy_std": 0.0038,
+      "pr_auc_mean": 0.8223,
+      "pr_auc_std": 0.0267,
+      "roc_auc_mean": 0.8102,
+      "roc_auc_std": 0.0202,
+      "alerts_per_1k_mean": 56.6984,
+      "alerts_per_1k_std": 2.8204,
+      "dedupe_ratio_mean": 17.6736,
+      "dedupe_ratio_std": 0.8159,
+      "false_alerts_mean": 0.1,
+      "false_alerts_std": 0.3162,
+      "mean_ttd_mean": 2.73,
+      "mean_ttd_std": 0.1947
+    },
+    {
+      "baseline": "B2",
+      "precision_mean": 0.6149,
+      "precision_std": 0.0257,
+      "recall_mean": 0.7368,
+      "recall_std": 0.0,
+      "f1_mean": 0.6701,
+      "f1_std": 0.0148,
+      "specificity_mean": 0.581,
+      "specificity_std": 0.0423,
+      "balanced_accuracy_mean": 0.6589,
+      "balanced_accuracy_std": 0.0211,
+      "pr_auc_mean": 0.8451,
+      "pr_auc_std": 0.0124,
+      "roc_auc_mean": 0.8315,
+      "roc_auc_std": 0.015,
+      "alerts_per_1k_mean": 428.9562,
+      "alerts_per_1k_std": 9.8739,
+      "dedupe_ratio_mean": 2.3324,
+      "dedupe_ratio_std": 0.0548,
+      "false_alerts_mean": 23.0,
+      "false_alerts_std": 2.8284,
+      "mean_ttd_mean": 2.2607,
+      "mean_ttd_std": 0.0695
+    },
+    {
+      "baseline": "B3",
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 1.0,
+      "f1_std": 0.0,
+      "specificity_mean": 1.0,
+      "specificity_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "balanced_accuracy_std": 0.0,
+      "pr_auc_mean": 1.0,
+      "pr_auc_std": 0.0,
+      "roc_auc_mean": 1.0,
+      "roc_auc_std": 0.0,
+      "alerts_per_1k_mean": 394.9368,
+      "alerts_per_1k_std": 7.5477,
+      "dedupe_ratio_mean": 2.5329,
+      "dedupe_ratio_std": 0.0487,
+      "false_alerts_mean": 0.0,
+      "false_alerts_std": 0.0,
+      "mean_ttd_mean": 1.6737,
+      "mean_ttd_std": 0.0815
+    }
+  ],
+  "wilcoxon": [
+    {
+      "metric": "f1",
+      "b2_mean": 0.6701,
+      "b3_mean": 1.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.001953,
+      "effect_size_dz": 22.3259
+    },
+    {
+      "metric": "precision",
+      "b2_mean": 0.6149,
+      "b3_mean": 1.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.001953,
+      "effect_size_dz": 14.9796
+    },
+    {
+      "metric": "balanced_accuracy",
+      "b2_mean": 0.6589,
+      "b3_mean": 1.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.001953,
+      "effect_size_dz": 16.1297
+    },
+    {
+      "metric": "false_alerts",
+      "b2_mean": 23.0,
+      "b3_mean": 0.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.001953,
+      "effect_size_dz": -8.1317
+    },
+    {
+      "metric": "alerts_per_1k_events",
+      "b2_mean": 428.9562,
+      "b3_mean": 394.9368,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.001953,
+      "effect_size_dz": -2.5401
+    }
+  ],
+  "load": [
+    {
+      "num_events": 1000,
+      "elapsed_sec": 0.1484,
+      "throughput_eps": 6736.58,
+      "p50_ms": 0.1509,
+      "p95_ms": 0.1916,
+      "peak_memory_mb": 0.02,
+      "sqlite_500_ev_bytes": 2588672,
+      "sqlite_est_mb_per_100k": 493.75
+    },
+    {
+      "num_events": 10000,
+      "elapsed_sec": 1.7156,
+      "throughput_eps": 5828.82,
+      "p50_ms": 0.1562,
+      "p95_ms": 0.2416,
+      "peak_memory_mb": 0.089,
+      "sqlite_500_ev_bytes": 2588672,
+      "sqlite_est_mb_per_100k": 493.75
+    },
+    {
+      "num_events": 50000,
+      "elapsed_sec": 8.7712,
+      "throughput_eps": 5700.44,
+      "p50_ms": 0.157,
+      "p95_ms": 0.2564,
+      "peak_memory_mb": 0.089,
+      "sqlite_500_ev_bytes": 2588672,
+      "sqlite_est_mb_per_100k": 493.75
+    }
+  ]
+}

@@ -17,6 +17,8 @@ dist/
 .env
 .env.local
 sandbox/
+*.egg-info/
 *.log
+!docs/evidence/*.log
 .DS_Store
 Thumbs.db

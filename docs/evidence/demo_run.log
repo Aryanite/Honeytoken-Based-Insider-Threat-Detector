@@ -1,0 +1,14 @@
+[1/3] Starting HITD backend on http://127.0.0.1:8000 ...
+[2/3] Running live decoy deploy + touch demo...
+INFO:     Started server process [7128]
+INFO:     Waiting for application startup.
+2026-11-26 00:48:30,634 INFO hitd.collector.fs Watching sandbox root: D:\TokenMaxking\sandbox
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50347 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50347 - "POST /api/v1/honeytokens HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50347 - "POST /api/v1/honeytokens/79a7270f-4080-4cba-9f5a-1637a68e3dce/deploy HTTP/1.1" 201 Created
+2026-11-26 00:48:31,967 WARNING hitd.notify ALERT id=f158d27f-10d4-4031-8d4c-e78164e56d71 severity=low score=34.3 identity=demo-insider title=Honeytoken activity on Demo Secret Env (Low)
+INFO:     127.0.0.1:50347 - "GET /api/v1/alerts HTTP/1.1" 200 OK
+Demo alerts generated: 1 -> Honeytoken activity on Demo Secret Env (Low)
+[3/3] Demo complete.

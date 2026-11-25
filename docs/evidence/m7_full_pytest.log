@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\Users\as113\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: D:\TokenMaxking\backend
+configfile: pyproject.toml
+plugins: anyio-4.10.0, hydra-core-1.3.2, asyncio-1.1.0, cov-7.1.0, mock-3.14.1
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 23 items
+
+tests/integration/test_m1_vertical_slice.py::test_m1_vertical_slice_file_touch_generates_alert PASSED [  4%]
+tests/integration/test_m2_correlation_scoring.py::test_incident_correlation_dedupe_notes_and_export PASSED [  8%]
+tests/integration/test_m3_all_token_types.py::test_all_four_token_types_and_lifecycle PASSED [ 13%]
+tests/integration/test_m4_rbac_audit_retention.py::test_rbac_audit_tamper_detection_and_retention PASSED [ 17%]
+tests/integration/test_m5_sse_stream.py::test_sse_receives_live_event_within_5s PASSED [ 21%]
+tests/security/test_m7_security.py::test_security_sqli_oversized_malformed_log_injection_and_rate_limit PASSED [ 26%]
+tests/unit/test_detection_and_scoring.py::test_r1_positive_and_negative PASSED [ 30%]
+tests/unit/test_detection_and_scoring.py::test_r2_repeated_touch_positive_and_negative PASSED [ 34%]
+tests/unit/test_detection_and_scoring.py::test_r3_multi_token_positive_and_negative PASSED [ 39%]
+tests/unit/test_detection_and_scoring.py::test_r4_sequence_positive_and_negative PASSED [ 43%]
+tests/unit/test_detection_and_scoring.py::test_r5_off_hours_and_unusual_host PASSED [ 47%]
+tests/unit/test_detection_and_scoring.py::test_r6_enumeration_positive_and_negative PASSED [ 52%]
+tests/unit/test_detection_and_scoring.py::test_suppression_labels_allowlisted_and_windows PASSED [ 56%]
+tests/unit/test_detection_and_scoring.py::test_correlation_groups_within_window PASSED [ 60%]
+tests/unit/test_detection_and_scoring.py::test_scoring_golden_values_and_bounds PASSED [ 65%]
+tests/unit/test_health.py::test_health_endpoint PASSED                   [ 69%]
+tests/unit/test_m3_tokens_and_safety.py::test_1000_tokens_per_type_safety_and_uniqueness PASSED [ 73%]
+tests/unit/test_m3_tokens_and_safety.py::test_safety_rejects_real_credentials_and_non_reserved_domains PASSED [ 78%]
+tests/unit/test_m3_tokens_and_safety.py::test_path_traversal_and_sandbox_confinement PASSED [ 82%]
+tests/unit/test_m4_security.py::test_argon2_password_hashing PASSED      [ 86%]
+tests/unit/test_m4_security.py::test_jwt_valid_tampered_and_expired PASSED [ 91%]
+tests/unit/test_m4_security.py::test_collector_hmac_signature_and_replay_window PASSED [ 95%]
+tests/unit/test_m4_security.py::test_pseudonymize_identity_toggle PASSED [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_m5_sse_stream.py::test_sse_receives_live_event_within_5s
+  C:\Users\as113\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/integration/test_m5_sse_stream.py::test_sse_receives_live_event_within_5s
+  C:\Users\as113\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 23 passed, 2 warnings in 13.56s =======================

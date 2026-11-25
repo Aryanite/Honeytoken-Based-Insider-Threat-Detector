@@ -1,0 +1,196 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.10
+Run started:2026-11-25 19:18:35.815251+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'db_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\api\v1\honeytokens.py:162:33
+161	            await _unregister_fs_deployments(db, tok.id, request)
+162	            if tok.token_type == "db_decoy":
+163	                await deactivate_db_decoys(db, tok.id)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'db_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\api\v1\honeytokens.py:218:29
+217	
+218	    elif token.token_type == "db_decoy":
+219	        meta = json.loads(token.metadata_json)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'web_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\api\v1\honeytokens.py:225:29
+224	
+225	    elif token.token_type == "web_decoy":
+226	        target_type = "web"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'db_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\api\v1\honeytokens.py:293:27
+292	    await _unregister_fs_deployments(db, token.id, request)
+293	    if token.token_type == "db_decoy":
+294	        await deactivate_db_decoys(db, token.id)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'db_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\api\v1\honeytokens.py:337:27
+336	
+337	    if token.token_type == "db_decoy":
+338	        await delete_db_decoys(db, token.id)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'web_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\collectors\web_decoy.py:65:33
+64	        Honeytoken.marker_id == marker_id,
+65	        Honeytoken.token_type == "web_decoy",
+66	        Honeytoken.status == "active",
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: backend/app\pipeline\detect.py:87:4
+86	    ts = ensure_utc(ts_utc)
+87	    assert ts is not None
+88	    workdays = set(working_cfg.get("workdays", [0, 1, 2, 3, 4]))
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:112:29
+111	        return None
+112	    if event.token_status != "active":
+113	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:133:61
+132	    cfg = rules_cfg.get("rules", {}).get("R2_repeated_touch", {})
+133	    if not cfg.get("enabled", True) or event.token_status != "active":
+134	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:164:61
+163	    cfg = rules_cfg.get("rules", {}).get("R3_multi_token", {})
+164	    if not cfg.get("enabled", True) or event.token_status != "active":
+165	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:203:61
+202	    cfg = rules_cfg.get("rules", {}).get("R4_suspicious_sequence", {})
+203	    if not cfg.get("enabled", True) or event.token_status != "active":
+204	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:236:61
+235	    cfg = rules_cfg.get("rules", {}).get("R5_off_hours_or_unusual_host", {})
+236	    if not cfg.get("enabled", True) or event.token_status != "active":
+237	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'active'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\pipeline\detect.py:263:61
+262	    cfg = rules_cfg.get("rules", {}).get("R6_enumeration", {})
+263	    if not cfg.get("enabled", True) or event.token_status != "active":
+264	        return None
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'file_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\tokens\generators.py:176:21
+175	    cat = category or token_type
+176	    if token_type == "file_decoy":
+177	        return generate_file_decoy(name, category=cat, metadata=metadata)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'credential_file'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\tokens\generators.py:178:21
+177	        return generate_file_decoy(name, category=cat, metadata=metadata)
+178	    if token_type == "credential_file":
+179	        return generate_credential_file(name, metadata=metadata)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'db_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\tokens\generators.py:180:21
+179	        return generate_credential_file(name, metadata=metadata)
+180	    if token_type == "db_decoy":
+181	        return generate_db_decoy(name, metadata=metadata)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'web_decoy'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: backend/app\tokens\generators.py:182:21
+181	        return generate_db_decoy(name, metadata=metadata)
+182	    if token_type == "web_decoy":
+183	        return generate_web_decoy(name, metadata=metadata)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 3322
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 17
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 16
+		High: 1
+Files skipped (0):
