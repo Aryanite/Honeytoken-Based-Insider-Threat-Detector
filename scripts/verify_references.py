@@ -50,10 +50,13 @@ def _norm(text: str) -> str:
 
 
 def _first_author_surname(author_raw: str) -> str:
-    cleaned = _clean_latex(author_raw)
-    if not cleaned:
+    first_raw = author_raw.split(" and ")[0].strip()
+    m_brace = re.search(r"\{([^}]+)\}$", first_raw)
+    if m_brace and "," not in first_raw:
+        return _norm(m_brace.group(1))
+    first = _clean_latex(first_raw)
+    if not first:
         return ""
-    first = cleaned.split(" and ")[0].strip()
     if "," in first:
         return _norm(first.split(",")[0])
     parts = first.split()
@@ -149,6 +152,10 @@ def _fetch_crossref(client: httpx.Client, doi: str) -> dict[str, Any] | None:
         if resp.status_code == 200:
             msg = resp.json().get("message", {})
             titles = msg.get("title") or []
+            subtitles = msg.get("subtitle") or []
+            full_title = titles[0] if titles else ""
+            if subtitles and subtitles[0]:
+                full_title = f"{full_title}: {subtitles[0]}"
             authors = msg.get("author") or []
             first_family = ""
             if authors:
@@ -159,14 +166,14 @@ def _fetch_crossref(client: httpx.Client, doi: str) -> dict[str, Any] | None:
                 if parts and parts[0]:
                     year = str(parts[0][0])
                     break
-            venues = msg.get("container-title") or msg.get("publisher") or ""
-            venue_str = venues[0] if isinstance(venues, list) and venues else str(venues)
+            venues = msg.get("container-title") or msg.get("publisher") or []
+            venue_list = venues if isinstance(venues, list) else [str(venues)]
             return {
                 "source": f"Crossref ({url})",
-                "title": titles[0] if titles else "",
+                "title": full_title,
                 "first_author_surname": first_family,
                 "year": year,
-                "venue": venue_str,
+                "venue": " | ".join(str(v) for v in venue_list if v),
             }
     except Exception:
         return None
@@ -223,18 +230,20 @@ def _venue_matches(bib_entry: BibEntry, resolved_venue: str) -> tuple[bool, str]
         or ""
     )
     nb = _norm(bib_venue)
-    nr = _norm(resolved_venue)
-    if not nr:
+    candidates = [v.strip() for v in resolved_venue.split(" | ") if v.strip()]
+    if not candidates:
         return True, "(no venue metadata returned by registry)"
     if not nb:
         return True, f"(bib omitted venue; registry='{resolved_venue}')"
-    if nb in nr or nr in nb:
-        return True, ""
-    b_tokens = {t for t in nb.split() if len(t) > 2}
-    r_tokens = {t for t in nr.split() if len(t) > 2}
-    overlap = len(b_tokens & r_tokens) / max(1, min(len(b_tokens), len(r_tokens)))
-    if overlap >= 0.5:
-        return True, ""
+    for cand in candidates:
+        nr = _norm(cand)
+        if nb in nr or nr in nb:
+            return True, ""
+        b_tokens = {t for t in nb.split() if len(t) > 2}
+        r_tokens = {t for t in nr.split() if len(t) > 2}
+        overlap = len(b_tokens & r_tokens) / max(1, min(len(b_tokens), len(r_tokens)))
+        if overlap >= 0.5:
+            return True, ""
     return False, f"venue diff: bib='{_clean_latex(bib_venue)}' vs upstream='{resolved_venue}'"
 
 

@@ -1,0 +1,9 @@
+# Target Venue & Format Requirements (`standard IEEE Conference format`)
+
+- **Requested Format / Venue**: Standard IEEE Conference Proceedings format (`IEEEtran`, `\documentclass[conference]{IEEEtran}`, two-column US Letter `8.5" x 11"`, 10pt serif body, numbered `[N]` references via `IEEEtran.bst`).
+- **Typical Page Limit**: 6–8 pages (including references/appendices for standard IEEE security & software engineering workshops/conferences; Overleaf source `paper/main.tex` targets standard 6–8 IEEE two-column pages).
+- **Anonymization**: Configurable (`Anonymous Submission` or institutional author block clearly marked as a template placeholder in `paper/main.tex` and `paper/main.typ` so the submitting author can choose single-blind vs. double-blind per the final CFP).
+- **AI-Use Disclosure**: Author-template placeholder included in the Reproducibility & Ethics section reminding submitting authors to follow IEEE Publication Services and Products Board (PSPB) guidelines on disclosing AI-assisted text/editing where applicable.
+- **Preprint Policy**: Standard IEEE policy permits posting author-submitted preprints on institutional repositories or arXiv prior to publication (with IEEE copyright notice added upon acceptance).
+- **Artifact / Data Availability**: Repository includes pinned dependencies (`requirements.lock`), citation metadata (`CITATION.cff`), frozen evaluation ledger (`results/FINAL_NUMBERS.json`), and one-command reproduction (`python experiments/run_all.py --family all --tune --heldout`), prepared for GitHub release (`v1.0.0`) / Zenodo archival DOI.
+- **Build Notes on Current Host**: `pdflatex` / `bibtex` is not installed on this Windows build host; `paper/build.py` compiles `paper/paper.pdf` natively via Typst IEEE two-column fallback mirroring `paper/main.tex`, and `paper/main.tex` + `paper/references.bib` + `paper/figures/` provide an Overleaf-ready `IEEEtran` LaTeX bundle.

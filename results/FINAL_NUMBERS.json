@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-25T21:42:05.396037+00:00",
+  "generated_utc": "2026-11-25T22:05:56.202592+00:00",
   "frozen_params": {
     "data": {
       "tuning_seeds": [
@@ -3822,10 +3822,10 @@
     "source_file": "paper/REFERENCE_CHECK.md",
     "command": "python scripts/verify_references.py",
     "summary": {
-      "total": 26,
-      "pass": 9,
-      "mismatch": 5,
-      "no_doi": 12
+      "total": 15,
+      "pass": 15,
+      "mismatch": 0,
+      "no_doi": 0
     }
   },
   "qa_and_security": {
