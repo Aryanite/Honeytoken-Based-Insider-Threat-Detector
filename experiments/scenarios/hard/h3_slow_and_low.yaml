@@ -1,0 +1,11 @@
+family: hard
+id: H3
+name: slow_and_low_attacker
+label: malicious
+count_per_seed: 8
+description: >
+  Slow-and-low insider touching 1 distinct token per day over 3-4 days during normal
+  working hours from their regular workstation, never repeating the same token.
+days_range: [3, 4]
+hours_utc: [9, 10, 11, 13, 14, 15, 16]
+categories: ["file_decoy", "financial_file", "credential_file", "db_decoy"]

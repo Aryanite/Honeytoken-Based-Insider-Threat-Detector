@@ -110,6 +110,8 @@ def test_security_sqli_oversized_malformed_log_injection_and_rate_limit(tmp_path
         assert trav.status_code == 400
 
         # 7. Non-existent incident/token IDOR check -> 404 (and viewer blocked from mutations -> 403)
-        assert client.get("/api/v1/incidents/00000000-0000-0000-0000-000000000000", headers=admin_hdr).status_code == 404
+        assert (
+            client.get("/api/v1/incidents/00000000-0000-0000-0000-000000000000", headers=admin_hdr).status_code == 404
+        )
 
     get_settings.cache_clear()

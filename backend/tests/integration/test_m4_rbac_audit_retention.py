@@ -100,7 +100,7 @@ def test_rbac_audit_tamper_detection_and_retention(tmp_path: Path, monkeypatch) 
         ck = ck_resp.json()
         raw_body = (
             f'{{"token_id":"{tok_id}","event_type":"open","identity":"charlie","source":"api","synthetic":true}}'
-        ).encode("utf-8")
+        ).encode()
         ts_str = str(int(time.time()))
         sig = sign_collector_payload(ck["secret_hmac"], ts_str, raw_body)
         ing_resp = client.post(

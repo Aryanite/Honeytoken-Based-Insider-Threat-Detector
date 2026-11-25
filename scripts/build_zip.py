@@ -28,7 +28,7 @@ EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".pyd", ".db", ".db-shm", ".db-wal", ".sqlit
 def should_include(path: Path) -> bool:
     rel = path.relative_to(ROOT)
     for part in rel.parts[:-1]:
-        if part in EXCLUDE_DIRS:
+        if part in EXCLUDE_DIRS or part.endswith(".egg-info"):
             return False
     if path.name in EXCLUDE_DIRS or path.name in EXCLUDE_FILES:
         return False

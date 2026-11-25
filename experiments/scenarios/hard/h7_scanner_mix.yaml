@@ -1,0 +1,10 @@
+family: hard
+id: H7
+name: allowlisted_vs_non_allowlisted_scanner
+label: mixed
+count_per_seed: 10
+description: >
+  Background scanner/backup touching 4-7 tokens from allowlisted identity (benign)
+  paired with identical multi-token scanning from a non-allowlisted identity (malicious/unauthorized).
+tokens_range: [4, 7]
+allowlisted_prob: 0.5

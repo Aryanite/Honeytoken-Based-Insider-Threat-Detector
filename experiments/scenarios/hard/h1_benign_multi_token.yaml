@@ -1,0 +1,13 @@
+family: hard
+id: H1
+name: benign_multi_token_admin_or_newhire
+label: benign
+count_per_seed: 10
+description: >
+  Legitimate admin share audit, new-hire folder exploration, or helpdesk reset
+  touching 2 to 5 distinct tokens within 15-40 minutes during business or late hours.
+distinct_tokens_range: [2, 5]
+duration_minutes_range: [10, 40]
+categories: ["file_decoy", "financial_file", "web_decoy"]
+allow_late_hour_prob: 0.25
+unusual_host_prob: 0.15

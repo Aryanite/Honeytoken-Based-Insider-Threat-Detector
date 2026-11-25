@@ -1,0 +1,12 @@
+family: hard
+id: H6
+name: jitter_duplicates_out_of_order_missing_fields
+label: mixed
+count_per_seed: 10
+description: >
+  Robustness stress scenario: benign single/pair touches with duplicate delivery and
+  malicious touches with timestamp jitter, out-of-order delivery, and missing host/source fields.
+jitter_seconds_range: [-120, 120]
+duplicate_benign_prob: 0.5
+missing_host_prob: 0.6
+out_of_order: true

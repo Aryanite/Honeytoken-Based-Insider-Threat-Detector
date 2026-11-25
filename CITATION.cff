@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Honeytoken Insider Threat Detector (HITD)"
+message: "If you use this software or evaluation suite, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "HITD Project Contributors"
+    given-names: ""
+version: "1.0.0"
+date-released: "2026-11-26"
+license: "MIT"
+repository-code: "https://github.com/hitd-project/hitd"
+keywords:
+  - honeytoken
+  - cyber-deception
+  - insider-threat
+  - intrusion-detection
+  - incident-correlation
+  - reproducible-evaluation

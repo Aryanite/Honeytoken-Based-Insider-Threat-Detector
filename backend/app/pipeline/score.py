@@ -60,11 +60,17 @@ def _build_alternatives(
     if len({e.token_id for e in events}) == 1 and len(events) == 1:
         alternatives.append("Single touch on a single token: could represent accidental browsing or indexing.")
     if len({e.token_id for e in events}) == 1 and len(events) > 1:
-        alternatives.append("Repeated touches on one token: could reflect file-sync client, editor autosave, or backup retry.")
+        alternatives.append(
+            "Repeated touches on one token: could reflect file-sync client, editor autosave, or backup retry."
+        )
     if "R5_off_hours_or_unusual_host" in distinct_rule_ids:
-        alternatives.append("Off-hours/unusual-host activity: could result from overtime work, travel, or VPN reassignment.")
+        alternatives.append(
+            "Off-hours/unusual-host activity: could result from overtime work, travel, or VPN reassignment."
+        )
     if not alternatives:
-        alternatives.append("Honeytoken interaction is evidence, not proof; verify user intent and host process context.")
+        alternatives.append(
+            "Honeytoken interaction is evidence, not proof; verify user intent and host process context."
+        )
     return alternatives
 
 

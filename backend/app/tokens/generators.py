@@ -104,7 +104,7 @@ def generate_credential_file(
             f"endpoint_url = http://sts.decoy.invalid\n"
         )
     elif variant == "ssh":
-        body = base64.b64encode(f"SYNTHETIC-NON-FUNCTIONAL-DECOY-{marker_id}".encode("utf-8")).decode("ascii")
+        body = base64.b64encode(f"SYNTHETIC-NON-FUNCTIONAL-DECOY-{marker_id}".encode()).decode("ascii")
         content = (
             f"-----BEGIN HITD SYNTHETIC SSH DECOY-----\n"
             f"# Name: {name} | Marker: {marker_id} | Non-functional\n"

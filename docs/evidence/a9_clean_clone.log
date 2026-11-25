@@ -1,0 +1,108 @@
+C:\Users\as113\AppData\Local\Temp\hitd_clean_clone\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\as113\AppData\Local\Temp\hitd_clean_clone\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\as113\AppData\Local\Temp\hitd_clean_clone\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+backend\tests\integration\test_m1_vertical_slice.py::test_m1_vertical_slice_file_touch_generates_alert PASSED [  4%]
+backend\tests\integration\test_m2_correlation_scoring.py::test_incident_correlation_dedupe_notes_and_export PASSED [  8%]
+backend\tests\integration\test_m2_correlation_scoring.py::test_sync_ingest_parity PASSED [ 12%]
+backend\tests\integration\test_m3_all_token_types.py::test_all_four_token_types_and_lifecycle PASSED [ 16%]
+backend\tests\integration\test_m4_rbac_audit_retention.py::test_rbac_audit_tamper_detection_and_retention PASSED [ 20%]
+backend\tests\integration\test_m5_sse_stream.py::test_sse_receives_live_event_within_5s PASSED [ 25%]
+backend\tests\security\test_m7_security.py::test_security_sqli_oversized_malformed_log_injection_and_rate_limit PASSED [ 29%]
+backend\tests\unit\test_detection_and_scoring.py::test_r1_positive_and_negative PASSED [ 33%]
+backend\tests\unit\test_detection_and_scoring.py::test_r2_repeated_touch_positive_and_negative PASSED [ 37%]
+backend\tests\unit\test_detection_and_scoring.py::test_r3_multi_token_positive_and_negative PASSED [ 41%]
+backend\tests\unit\test_detection_and_scoring.py::test_r4_sequence_positive_and_negative PASSED [ 45%]
+backend\tests\unit\test_detection_and_scoring.py::test_r5_off_hours_and_unusual_host PASSED [ 50%]
+backend\tests\unit\test_detection_and_scoring.py::test_r6_enumeration_positive_and_negative PASSED [ 54%]
+backend\tests\unit\test_detection_and_scoring.py::test_suppression_labels_allowlisted_and_windows PASSED [ 58%]
+backend\tests\unit\test_detection_and_scoring.py::test_correlation_groups_within_window PASSED [ 62%]
+backend\tests\unit\test_detection_and_scoring.py::test_scoring_golden_values_and_bounds PASSED [ 66%]
+backend\tests\unit\test_health.py::test_health_endpoint PASSED           [ 70%]
+backend\tests\unit\test_m3_tokens_and_safety.py::test_1000_tokens_per_type_safety_and_uniqueness PASSED [ 75%]
+backend\tests\unit\test_m3_tokens_and_safety.py::test_safety_rejects_real_credentials_and_non_reserved_domains PASSED [ 79%]
+backend\tests\unit\test_m3_tokens_and_safety.py::test_path_traversal_and_sandbox_confinement PASSED [ 83%]
+backend\tests\unit\test_m4_security.py::test_argon2_password_hashing PASSED [ 87%]
+backend\tests\unit\test_m4_security.py::test_jwt_valid_tampered_and_expired PASSED [ 91%]
+backend\tests\unit\test_m4_security.py::test_collector_hmac_signature_and_replay_window PASSED [ 95%]
+backend\tests\unit\test_m4_security.py::test_pseudonymize_identity_toggle PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\as113\AppData\Local\Temp\hitd_clean_clone\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/security/test_m7_security.py::test_security_sqli_oversized_malformed_log_injection_and_rate_limit
+  C:\Users\as113\AppData\Local\Temp\hitd_clean_clone\.venv\Lib\site-packages\fastapi\routing.py:381: StarletteDeprecationWarning: 'HTTP_413_REQUEST_ENTITY_TOO_LARGE' is deprecated. Use 'HTTP_413_CONTENT_TOO_LARGE' instead.
+    return await dependant.call(**values)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 24 passed, 2 warnings in 25.83s =======================
+Matplotlib is building the font cache; this may take a moment.
+{
+  "frozen_params": {
+    "tuning_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "heldout_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+    ],
+    "alert_threshold_score": 35.0,
+    "K": 18.75,
+    "incident_window_minutes": 90,
+    "b1b_distinct_n": 1,
+    "tuning_b3_mean_f1": 0.8188,
+    "tuning_b1b_mean_f1": 0.6475
+  },
+  "unique_hashes": 90,
+  "total_hash_rows": 90,
+  "perf_sqlite": [],
+  "perf_in_memory": []
+}

@@ -84,7 +84,8 @@ def evaluate_suppression(
 def is_off_hours(ts_utc: datetime, working_cfg: dict[str, Any]) -> bool:
     """Return True if ts_utc falls outside configured working hours/days."""
     ts = ensure_utc(ts_utc)
-    assert ts is not None
+    if ts is None:
+        raise ValueError("ts_utc must not be None")
     workdays = set(working_cfg.get("workdays", [0, 1, 2, 3, 4]))
     start_hour = int(working_cfg.get("start_hour", 8))
     end_hour = int(working_cfg.get("end_hour", 18))

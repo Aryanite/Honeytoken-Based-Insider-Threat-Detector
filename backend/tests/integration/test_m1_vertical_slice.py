@@ -46,7 +46,11 @@ def test_m1_vertical_slice_file_touch_generates_alert(tmp_path: Path, monkeypatc
 
         deploy_resp = client.post(
             f"/api/v1/honeytokens/{token_id}/deploy",
-            json={"target_path": "finance/q4_payroll.csv", "host_id": "ws-test-01", "assigned_identity": "insider-alice"},
+            json={
+                "target_path": "finance/q4_payroll.csv",
+                "host_id": "ws-test-01",
+                "assigned_identity": "insider-alice",
+            },
             headers=headers,
         )
         assert deploy_resp.status_code == 201, deploy_resp.text

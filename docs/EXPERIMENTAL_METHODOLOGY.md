@@ -1,52 +1,39 @@
-# Experimental Methodology & Results Summary
+# Experimental Methodology & Evaluation Protocol
 
-> **Important Disclosure**: All evaluation results below are derived from **synthetic, seeded simulation runs** (`synthetic=true`). The synthetic generator, the seven scenarios (S1–S7), and the six detection rules (R1–R6) were authored by the same team. These results measure internal ablation behavior and do **not** validate effectiveness in real-world organizations.
+> **Circularity & Label-Generation Disclosure**: Both synthetic scenario families (`easy`: `S1`–`S7`; `hard`: `H1`–`H7`) and the deterministic detection rules (`R1`–`R6`) were authored by the same team. Ground-truth binary incident labels (`benign=0`, `malicious=1`) are assigned per scenario by the synthetic generator at generation time, and event-level labels inherit the parent incident's ground-truth class. Because rules `R1`–`R6` directly inspect attributes emitted by the generator (e.g., off-hours timestamps, allowlisted service IDs, token categories), headline F1 scores measure internal pipeline ablation behavior and robustness rather than real-world organizational efficacy.
 
-## 1. Environment & Reproducibility
-- **OS / Runtime**: Windows 11 host, Python 3.12.10, FastAPI / SQLAlchemy 2 / SQLite WAL / NumPy / SciPy / Matplotlib.
-- **Seeds**: `1..10` (`--seeds 10`).
-- **One-Command Reproduction**:
-  ```bash
-  python experiments/run_all.py --seeds 10
-  ```
-- **Saved Artifacts**:
-  - Raw per-seed logs: `results/logs/seed_01.json` … `results/logs/seed_10.json`
-  - Summary CSVs: `results/tables/ablation_summary.csv`, `results/tables/scenario_coverage.csv`, `results/tables/wilcoxon_b2_vs_b3.csv`, `results/tables/sensitivity_analysis.csv`, `results/tables/load_benchmark.csv`
-  - Figures: `results/figures/*.png`
+## 1. Two Scenario Families & Label Noise (`experiments/generator.py`)
+1. **Easy Family (`experiments/generator.py`, `S1`–`S7`, 80 incidents/seed)**:
+   - Benign allowlisted scanner (`S1`), benign single business-hour touch (`S2`), authorized red-team window (`S7`), and clearly malicious attacks (`S3` off-hours high-value touch, `S4` repeated touches, `S5` multi-token/burst, `S6` staged escalation).
+2. **Hard Family (`experiments/scenarios/hard/*.yaml`, `H1`–`H7`, ~90 incidents/seed)**:
+   Designed independently of specific rule thresholds to probe failure modes:
+   - **`H1` (`benign` multi-token)**: Legitimate admin share audits, new-hire folder exploration, or helpdesk resets touching 2–5 distinct decoys.
+   - **`H2` (`benign` off-hours)**: Legitimate on-call engineer touching 1 token at night on a known host.
+   - **`H3` (`malicious` slow-and-low)**: 1 token/day across several days without repeats within the correlation window.
+   - **`H4` (`malicious` evasion)**: Low-sensitivity touches or inter-event spacing just beyond the sliding window.
+   - **`H5` (shared/rotating identity)**: Mixed benign and malicious touches attributed to a shared service account.
+   - **`H6` (telemetry robustness)**: Timestamp jitter, duplicated deliveries, out-of-order timestamps, and missing optional fields (`host_id`, `source_ip`).
+   - **`H7` (allowlist vs non-allowlist scanner)**: Background scanner touching many tokens inside the allowlist vs identical enumeration from an un-allowlisted identity.
+3. **Label Noise Axis**: Random symmetric label flipping (`0%`, `5%`, `10%`) applied per seed via `--family all` sweep (`results/tables/label_noise_robustness.csv`).
 
-## 2. Synthetic Generator & 7 Scenarios (`experiments/generator.py`)
-Each seed generates `N = 25` identities, `M = 12` workstations, known-host mappings, an authorized 3-hour red-team window, and 80 labelled incidents across 7 scenarios:
-- **S1 (`benign`, 18/seed)**: Automated service (`backup-svc`, `vuln-scanner`) touching 1–3 decoys on allowlisted hosts.
-- **S2 (`benign`, 18/seed)**: Accidental single touch by normal employee during business hours on known host.
-- **S3 (`malicious`, 10/seed)**: Single suspicious touch of high-value `credential_file` or `db_decoy` off-hours and from an unusual host.
-- **S4 (`malicious`, 10/seed)**: Repeated touches (3–5×) of the same token within 10 minutes.
-- **S5 (`malicious`, 10/seed)**: Multi-token access (2–3 distinct tokens) or rapid 5-token enumeration burst within 60 seconds.
-- **S6 (`malicious`, 8/seed)**: Multi-stage escalation sequence (`file_decoy → credential_file → db_decoy`).
-- **S7 (`benign`, 6/seed)**: Authorized red-team exercise (`redteam-01`) inside a configured suppression window.
+## 2. Tuning vs. Held-Out Evaluation Protocol
+- **Tuning Split (`seeds 1..10`)**: Small grid search over `alert_threshold_score ∈ {25, 30, 35}`, `K ∈ {18.75, 25.0, 31.25}`, `incident_window_minutes ∈ {30, 60, 90}`, and simple count baseline threshold `N ∈ {1, 2, 3, 4}` (`results/logs/tuning/`). Selected configuration is frozen into `configs/frozen_params.yaml` (`alert_threshold_score=35.0`, `K=18.75`, `incident_window_minutes=90`, `b1b_distinct_n=1`).
+- **Held-Out Test Split (`seeds 101..130`)**: 30 independent seeds evaluated with zero further parameter changes. Per-seed dataset SHA-256 hashes and event counts are logged in `results/logs/seed_hashes.csv` to verify seed diversity (`90/90` unique dataset hashes across `easy`, `hard`, `all`).
 
-## 3. Ablation Baselines (`B0`–`B3`)
-Evaluated on identical generated events per seed (alert threshold = `25.0`):
-- **B0**: Alert on every token touch (no correlation, no suppression, no threshold).
-- **B1**: Rules R1–R2 only, per token (no cross-token correlation, no context/suppression).
-- **B2**: + Sliding-window incident correlation (`R1–R4`, `R6`), without `R5` context or suppression.
-- **B3**: Full HITD (`R1–R6` + correlation + context multipliers + suppression down-weighting).
+## 3. Baselines & Ablations
+- **`B0`**: Alert on every token event.
+- **`B1`**: Per-token `R1–R2` only (no multi-token correlation, context, or suppression).
+- **`B1b`**: Fair count/threshold baseline — alert when an identity touches `>= N` distinct tokens within `incident_window_minutes` (`N = 1` selected on tuning seeds; `results/logs/tuning/tuning_b1b.csv`).
+- **`B2`**: Sliding-window correlation (`R1–R4`, `R6`) without `R5` context or suppression.
+- **`B3-no-suppression`**: Full scoring without allowlist/window suppression down-weighting.
+- **`B3-no-context`**: Full scoring + suppression without `R5` off-hours/unusual-host/prior-incident context multipliers.
+- **`B3`**: Complete frozen HITD pipeline.
 
-## 4. Measured Results (10 Seeds, Mean ± SD)
-From `results/tables/ablation_summary.csv`:
+## 4. Metrics & Statistical Rigor (`experiments/metrics.py`)
+- Incident-level (`results/tables/heldout_incident_metrics.csv`) and event-level (`results/tables/heldout_event_metrics.csv`) precision, recall, F1, specificity, balanced accuracy, PR-AUC, ROC-AUC, and operational alert burden are reported separately.
+- For every held-out metric, we report mean, standard deviation, and 2,000-resample 95% bootstrap confidence intervals across the 30 held-out seeds.
+- Paired comparisons (`B3` vs every comparator in `results/tables/heldout_statistical_tests.csv`) report paired difference mean ± SD, 95% bootstrap CI of the difference, exact win/tie/loss counts across 30 seeds, two-sided paired Wilcoxon statistic and exact/asymptotic p-value, and **Holm–Bonferroni adjusted p-values** (`p_value_holm`) within each metric family. Pairs with near-zero difference variance (`std < 1e-9`) are flagged `near-zero variance` rather than inflating standardized effect sizes (`d_z`).
 
-| Baseline | Precision | Recall | F1 | Balanced Acc | PR-AUC | Alerts / 1k Events | False Alerts / Run |
-|---|---|---|---|---|---|---|---|
-| **B0** | 0.4750 ± 0.0000 | 1.0000 ± 0.0000 | 0.6441 ± 0.0000 | 0.5000 ± 0.0000 | 0.3241 ± 0.0000 | 1000.00 ± 0.00 | 67.10 ± 3.07 |
-| **B1** | 0.9909 ± 0.0287 | 0.2632 ± 0.0000 | 0.4158 ± 0.0027 | 0.6304 ± 0.0038 | 0.8223 ± 0.0267 | 56.70 ± 2.82 | 0.10 ± 0.32 |
-| **B2** | 0.6149 ± 0.0257 | 0.7368 ± 0.0000 | 0.6701 ± 0.0148 | 0.6589 ± 0.0211 | 0.8451 ± 0.0124 | 428.96 ± 9.87 | 23.00 ± 2.83 |
-| **B3** | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 394.94 ± 7.55 | 0.00 ± 0.00 |
-
-- **Paired Wilcoxon (B2 vs B3)**: `p = 0.001953` across F1 (`d_z = 22.33`), Precision (`d_z = 14.98`), Balanced Accuracy (`d_z = 16.13`), False Alerts (`d_z = -8.13`), and Alerts/1k (`d_z = -2.54`).
-- **Why B2 struggles on S1/S3/S7**: Without R5 context, B2 misses single high-risk off-hours/unusual-host touches (S3 accuracy `0.0`); without suppression, B2 false-alerts on multi-file backups (S1 accuracy `0.3556 ± 0.0987`) and authorized red-team drills (S7 accuracy `0.0`).
-- **Sensitivity Check (`results/tables/sensitivity_analysis.csv`)**: Varying `K` and `token_weights` by ±25% shows that lowering `K` to `18.75` (`0.75×`) or raising weights to `1.25×` at `K=25.0` causes the down-weighted S7 red-team score to cross the `25.0` alert threshold (`Precision` drops to `0.8837` and `0.9411`, `F1` to `0.9383` and `0.9695`), highlighting the sensitivity of the suppression boundary.
-
-## 5. Operational Load Benchmark (`results/tables/load_benchmark.csv`)
-- **1,000 events**: `6,736.58 events/s`, `p50 = 0.1509 ms`, `p95 = 0.1916 ms`, peak traced memory `0.020 MB`.
-- **10,000 events**: `5,828.82 events/s`, `p50 = 0.1562 ms`, `p95 = 0.2416 ms`, peak traced memory `0.089 MB`.
-- **50,000 events**: `5,700.44 events/s`, `p50 = 0.1570 ms`, `p95 = 0.2564 ms`, peak traced memory `0.089 MB`.
-- **SQLite WAL Storage**: `2,588,672 bytes` measured across 500 persisted full-pipeline events (including `rule_hits`, `risk_assessments`, `incidents`, `alerts`, and indexes), extrapolating linearly to `493.75 MB per 100k events`.
+## 5. Performance & Real-Collector Validation Protocols
+- **Performance (`A5`)**: End-to-end throughput, `p50`/`p95`/`p99` per-event latency, `psutil` RSS memory, and exact checkpointed SQLite WAL database size are measured across `1,000`, `10,000`, `50,000`, and `100,000` events (`results/tables/perf_sqlite_end_to_end.csv`), alongside pure in-memory pipeline runs (`results/tables/perf_in_memory.csv`) and host hardware metadata.
+- **Functional Collector Validation (`A6`)**: Real deployed decoys (`file_decoy`, `credential_file`, `db_decoy`, `web_decoy`) are exercised inside an authorized temporary sandbox against scripted file/DB/HTTP actions (`experiments/real_collector_validation.py` -> `results/tables/real_collector_coverage.csv`), measuring actual event capture and action-to-alert latency on the host OS.

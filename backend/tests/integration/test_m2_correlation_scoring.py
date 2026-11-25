@@ -33,9 +33,15 @@ def test_incident_correlation_dedupe_notes_and_export(tmp_path: Path, monkeypatc
     with TestClient(app) as client:
         headers = _auth_headers(client)
 
-        t1 = client.post("/api/v1/honeytokens", json={"name": "Doc1", "token_type": "file_decoy"}, headers=headers).json()
-        t2 = client.post("/api/v1/honeytokens", json={"name": "Cred1", "token_type": "credential_file"}, headers=headers).json()
-        t3 = client.post("/api/v1/honeytokens", json={"name": "Db1", "token_type": "db_decoy"}, headers=headers).json()
+        t1 = client.post(
+            "/api/v1/honeytokens", json={"name": "Doc1", "token_type": "file_decoy"}, headers=headers
+        ).json()
+        t2 = client.post(
+            "/api/v1/honeytokens", json={"name": "Cred1", "token_type": "credential_file"}, headers=headers
+        ).json()
+        t3 = client.post(
+            "/api/v1/honeytokens", json={"name": "Db1", "token_type": "db_decoy"}, headers=headers
+        ).json()
 
         for tok, fname in [(t1, "d1.txt"), (t2, "c1.env"), (t3, "db1.txt")]:
             r = client.post(f"/api/v1/honeytokens/{tok['id']}/deploy", json={"target_path": fname}, headers=headers)
@@ -43,22 +49,46 @@ def test_incident_correlation_dedupe_notes_and_export(tmp_path: Path, monkeypatc
 
         res1 = client.post(
             "/api/v1/events",
-            json={"token_id": t1["id"], "event_type": "read", "identity": "bob", "host_id": "ws-bob-02", "synthetic": True},
+            json={
+                "token_id": t1["id"],
+                "event_type": "read",
+                "identity": "bob",
+                "host_id": "ws-bob-02",
+                "synthetic": True,
+            },
             headers=headers,
         )
         res2 = client.post(
             "/api/v1/events",
-            json={"token_id": t2["id"], "event_type": "read", "identity": "bob", "host_id": "ws-bob-02", "synthetic": True},
+            json={
+                "token_id": t2["id"],
+                "event_type": "read",
+                "identity": "bob",
+                "host_id": "ws-bob-02",
+                "synthetic": True,
+            },
             headers=headers,
         )
-        res3 = client.post(
+        client.post(
             "/api/v1/events",
-            json={"token_id": t2["id"], "event_type": "read", "identity": "bob", "host_id": "ws-bob-02", "synthetic": True},
+            json={
+                "token_id": t2["id"],
+                "event_type": "read",
+                "identity": "bob",
+                "host_id": "ws-bob-02",
+                "synthetic": True,
+            },
             headers=headers,
         )
         res4 = client.post(
             "/api/v1/events",
-            json={"token_id": t3["id"], "event_type": "query", "identity": "bob", "host_id": "ws-bob-02", "synthetic": True},
+            json={
+                "token_id": t3["id"],
+                "event_type": "query",
+                "identity": "bob",
+                "host_id": "ws-bob-02",
+                "synthetic": True,
+            },
             headers=headers,
         )
         assert res4.status_code == 201
@@ -90,3 +120,56 @@ def test_incident_correlation_dedupe_notes_and_export(tmp_path: Path, monkeypatc
         assert "Score Explanation" in md_resp.text
 
     get_settings.cache_clear()
+
+
+def test_sync_ingest_parity(tmp_path: Path) -> None:
+    """Verify ingest_event_sync writes identical risk score, rules, and alerts to SQLite WAL."""
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import sessionmaker
+
+    from app.db.models import Alert, Honeytoken
+    from app.db.session import Base
+    from app.schemas import EventIngestIn
+    from app.services.ingest_service import ingest_event_sync
+
+    db_file = tmp_path / "sync_parity.db"
+    eng = create_engine(f"sqlite:///{db_file.as_posix()}")
+    Base.metadata.create_all(eng)
+    maker = sessionmaker(eng, expire_on_commit=False)
+
+    with maker() as sess:
+        tok = Honeytoken(
+            id="sync-tok-1",
+            name="Sync Cred",
+            token_type="credential_file",
+            category="credential_file",
+            status="active",
+            sensitivity=5.0,
+            marker_id="HITD-SYNC-001",
+            artifact_content="synthetic",
+            metadata_json="{}",
+        )
+        sess.add(tok)
+        sess.commit()
+
+        res = ingest_event_sync(
+            sess,
+            EventIngestIn(
+                token_id="sync-tok-1",
+                event_type="modify",
+                identity="mallory",
+                host_id="ws-unknown",
+                source="simulator",
+                synthetic=True,
+            ),
+            commit=True,
+            notify=False,
+        )
+        assert "R1_direct_touch" in res.rules_fired
+        assert res.alert_id is not None
+        assert res.risk_score > 0
+        alerts = sess.execute(select(Alert)).scalars().all()
+        assert len(alerts) == 1
+        assert alerts[0].id == res.alert_id
+
+    eng.dispose()

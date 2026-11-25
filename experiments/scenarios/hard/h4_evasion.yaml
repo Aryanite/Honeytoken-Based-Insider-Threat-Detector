@@ -1,0 +1,11 @@
+family: hard
+id: H4
+name: evasion_low_sens_or_window_spacing
+label: malicious
+count_per_seed: 8
+description: >
+  Evasive attacker touching only low-sensitivity decoys (file_decoy, web_decoy) or
+  spacing touches 65-90 minutes apart beyond typical 60-minute correlation windows.
+variants: ["low_sensitivity_only", "window_spacing"]
+spacing_minutes_range: [65, 90]
+categories: ["file_decoy", "web_decoy"]

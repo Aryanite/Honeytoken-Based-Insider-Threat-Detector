@@ -1,0 +1,283 @@
+{
+  "seed": 126,
+  "family": "hard",
+  "label_noise": 0.0,
+  "total_incidents": 66,
+  "total_events": 191,
+  "dataset_hash": "9f671197664ac4c5",
+  "baselines": {
+    "B0": {
+      "incident": {
+        "tp": 33,
+        "fp": 33,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "specificity": 0.0,
+        "balanced_accuracy": 0.5,
+        "pr_auc": 0.3886126980372983,
+        "roc_auc": 0.5
+      },
+      "event": {
+        "tp": 96,
+        "fp": 95,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.5026178010471204,
+        "recall": 1.0,
+        "f1": 0.6689895470383275,
+        "balanced_accuracy": 0.5
+      },
+      "alerts_total": 191,
+      "alerts_per_1k_events": 1000.0,
+      "dedupe_ratio": 1.0,
+      "false_alerts": 95,
+      "mean_ttd_events": 1.0,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 0.0,
+        "H3": 1.0,
+        "H4": 1.0,
+        "H5": 0.7,
+        "H6": 0.5,
+        "H7": 0.5
+      }
+    },
+    "B1": {
+      "incident": {
+        "tp": 1,
+        "fp": 3,
+        "tn": 30,
+        "fn": 32,
+        "precision": 0.25,
+        "recall": 0.030303030303030304,
+        "f1": 0.054054054054054064,
+        "specificity": 0.9090909090909091,
+        "balanced_accuracy": 0.46969696969696967,
+        "pr_auc": 0.5487974248485017,
+        "roc_auc": 0.6143250688705234
+      },
+      "event": {
+        "tp": 1,
+        "fp": 3,
+        "tn": 92,
+        "fn": 95,
+        "precision": 0.25,
+        "recall": 0.010416666666666666,
+        "f1": 0.019999999999999997,
+        "balanced_accuracy": 0.4894188596491228
+      },
+      "alerts_total": 4,
+      "alerts_per_1k_events": 20.942408376963353,
+      "dedupe_ratio": 47.75,
+      "false_alerts": 3,
+      "mean_ttd_events": 2.0,
+      "scenario_accuracy": {
+        "H1": 1.0,
+        "H2": 1.0,
+        "H3": 0.125,
+        "H4": 0.0,
+        "H5": 0.3,
+        "H6": 0.2,
+        "H7": 0.5
+      }
+    },
+    "B1b": {
+      "incident": {
+        "tp": 33,
+        "fp": 33,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "specificity": 0.0,
+        "balanced_accuracy": 0.5,
+        "pr_auc": 0.5171170508851077,
+        "roc_auc": 0.5137741046831956
+      },
+      "event": {
+        "tp": 96,
+        "fp": 95,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.5026178010471204,
+        "recall": 1.0,
+        "f1": 0.6689895470383275,
+        "balanced_accuracy": 0.5
+      },
+      "alerts_total": 84,
+      "alerts_per_1k_events": 439.7905759162304,
+      "dedupe_ratio": 2.2738095238095237,
+      "false_alerts": 33,
+      "mean_ttd_events": 1.0,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 0.0,
+        "H3": 1.0,
+        "H4": 1.0,
+        "H5": 0.7,
+        "H6": 0.5,
+        "H7": 0.5
+      }
+    },
+    "B2": {
+      "incident": {
+        "tp": 21,
+        "fp": 21,
+        "tn": 12,
+        "fn": 12,
+        "precision": 0.5,
+        "recall": 0.6363636363636364,
+        "f1": 0.56,
+        "specificity": 0.36363636363636365,
+        "balanced_accuracy": 0.5,
+        "pr_auc": 0.6559257431243399,
+        "roc_auc": 0.6179981634527089
+      },
+      "event": {
+        "tp": 41,
+        "fp": 57,
+        "tn": 38,
+        "fn": 55,
+        "precision": 0.41836734693877553,
+        "recall": 0.4270833333333333,
+        "f1": 0.422680412371134,
+        "balanced_accuracy": 0.4135416666666667
+      },
+      "alerts_total": 98,
+      "alerts_per_1k_events": 513.089005235602,
+      "dedupe_ratio": 1.9489795918367347,
+      "false_alerts": 57,
+      "mean_ttd_events": 2.0,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 1.0,
+        "H3": 0.0,
+        "H4": 0.5,
+        "H5": 0.7,
+        "H6": 0.7,
+        "H7": 0.5
+      }
+    },
+    "B3-no-suppression": {
+      "incident": {
+        "tp": 25,
+        "fp": 24,
+        "tn": 9,
+        "fn": 8,
+        "precision": 0.5102040816326531,
+        "recall": 0.7575757575757576,
+        "f1": 0.6097560975609756,
+        "specificity": 0.2727272727272727,
+        "balanced_accuracy": 0.5151515151515151,
+        "pr_auc": 0.6934691995991937,
+        "roc_auc": 0.5757575757575758
+      },
+      "event": {
+        "tp": 54,
+        "fp": 62,
+        "tn": 33,
+        "fn": 42,
+        "precision": 0.46551724137931033,
+        "recall": 0.5625,
+        "f1": 0.5094339622641509,
+        "balanced_accuracy": 0.4549342105263158
+      },
+      "alerts_total": 114,
+      "alerts_per_1k_events": 596.8586387434555,
+      "dedupe_ratio": 1.6754385964912282,
+      "false_alerts": 60,
+      "mean_ttd_events": 1.64,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 0.7,
+        "H3": 0.375,
+        "H4": 0.625,
+        "H5": 0.7,
+        "H6": 0.7,
+        "H7": 0.5
+      }
+    },
+    "B3-no-context": {
+      "incident": {
+        "tp": 21,
+        "fp": 16,
+        "tn": 17,
+        "fn": 12,
+        "precision": 0.5675675675675675,
+        "recall": 0.6363636363636364,
+        "f1": 0.6000000000000001,
+        "specificity": 0.5151515151515151,
+        "balanced_accuracy": 0.5757575757575757,
+        "pr_auc": 0.7758276016772708,
+        "roc_auc": 0.696969696969697
+      },
+      "event": {
+        "tp": 41,
+        "fp": 36,
+        "tn": 59,
+        "fn": 55,
+        "precision": 0.5324675324675324,
+        "recall": 0.4270833333333333,
+        "f1": 0.47398843930635837,
+        "balanced_accuracy": 0.5240679824561404
+      },
+      "alerts_total": 77,
+      "alerts_per_1k_events": 403.1413612565445,
+      "dedupe_ratio": 2.4805194805194803,
+      "false_alerts": 36,
+      "mean_ttd_events": 2.0,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 1.0,
+        "H3": 0.0,
+        "H4": 0.5,
+        "H5": 0.7,
+        "H6": 0.7,
+        "H7": 1.0
+      }
+    },
+    "B3": {
+      "incident": {
+        "tp": 25,
+        "fp": 19,
+        "tn": 14,
+        "fn": 8,
+        "precision": 0.5681818181818182,
+        "recall": 0.7575757575757576,
+        "f1": 0.6493506493506495,
+        "specificity": 0.42424242424242425,
+        "balanced_accuracy": 0.5909090909090909,
+        "pr_auc": 0.7643779642103404,
+        "roc_auc": 0.650137741046832
+      },
+      "event": {
+        "tp": 54,
+        "fp": 41,
+        "tn": 54,
+        "fn": 42,
+        "precision": 0.5684210526315789,
+        "recall": 0.5625,
+        "f1": 0.5654450261780105,
+        "balanced_accuracy": 0.5654605263157895
+      },
+      "alerts_total": 93,
+      "alerts_per_1k_events": 486.9109947643979,
+      "dedupe_ratio": 2.053763440860215,
+      "false_alerts": 39,
+      "mean_ttd_events": 1.64,
+      "scenario_accuracy": {
+        "H1": 0.0,
+        "H2": 0.7,
+        "H3": 0.375,
+        "H4": 0.625,
+        "H5": 0.7,
+        "H6": 0.7,
+        "H7": 1.0
+      }
+    }
+  }
+}

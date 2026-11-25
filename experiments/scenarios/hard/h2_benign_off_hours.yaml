@@ -1,0 +1,12 @@
+family: hard
+id: H2
+name: benign_off_hours_oncall
+label: benign
+count_per_seed: 10
+description: >
+  Legitimate on-call engineer touching 1 token during off-hours (00:00-05:00 UTC),
+  occasionally from a secondary/unlisted VPN workstation.
+distinct_tokens_range: [1, 1]
+hours_utc: [0, 1, 2, 3, 4, 22, 23]
+categories: ["file_decoy", "financial_file", "credential_file"]
+unusual_host_prob: 0.45

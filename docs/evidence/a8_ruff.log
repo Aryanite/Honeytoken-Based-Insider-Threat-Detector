@@ -1,0 +1,602 @@
+S105 Possible hardcoded password assigned to: "token_type"
+  --> backend\app\api\v1\auth.py:37:23
+   |
+35 | class TokenResponse(BaseModel):
+36 |     access_token: str
+37 |     token_type: str = "bearer"
+   |                       ^^^^^^^^
+38 |     username: str
+39 |     role: str
+   |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\api\v1\honeytokens.py:162:34
+    |
+160 |             tok.status = "expired"
+161 |             await _unregister_fs_deployments(db, tok.id, request)
+162 |             if tok.token_type == "db_decoy":
+    |                                  ^^^^^^^^^^
+163 |                 await deactivate_db_decoys(db, tok.id)
+164 |             expired_count += 1
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\api\v1\honeytokens.py:218:30
+    |
+216 |         target_path_str = str(dest)
+217 |
+218 |     elif token.token_type == "db_decoy":
+    |                              ^^^^^^^^^^
+219 |         meta = json.loads(token.metadata_json)
+220 |         record_key = meta["record_key"]
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\api\v1\honeytokens.py:225:30
+    |
+223 |         target_path_str = f"db_decoy_records:{record_key}"
+224 |
+225 |     elif token.token_type == "web_decoy":
+    |                              ^^^^^^^^^^^
+226 |         target_type = "web"
+227 |         target_path_str = f"/decoy/{token.marker_id}"
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\api\v1\honeytokens.py:293:28
+    |
+291 |     token.status = "inactive"
+292 |     await _unregister_fs_deployments(db, token.id, request)
+293 |     if token.token_type == "db_decoy":
+    |                            ^^^^^^^^^^
+294 |         await deactivate_db_decoys(db, token.id)
+295 |     await append_audit_entry(
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\api\v1\honeytokens.py:337:28
+    |
+335 |         dep.deactivated_at = utc_now()
+336 |
+337 |     if token.token_type == "db_decoy":
+    |                            ^^^^^^^^^^
+338 |         await delete_db_decoys(db, token.id)
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+  --> backend\app\collectors\web_decoy.py:65:34
+   |
+63 |     stmt = select(Honeytoken).where(
+64 |         Honeytoken.marker_id == marker_id,
+65 |         Honeytoken.token_type == "web_decoy",
+   |                                  ^^^^^^^^^^^
+66 |         Honeytoken.status == "active",
+67 |     )
+   |
+
+S105 Possible hardcoded password assigned to: "jwt_secret"
+  --> backend\app\core\config.py:38:23
+   |
+36 |     port: int = 8000
+37 |     db_url: str = f"sqlite+aiosqlite:///{(REPO_ROOT / 'hitd.db').as_posix()}"
+38 |     jwt_secret: str = "DEV_ONLY_INSECURE_SECRET_CHANGE_IN_PRODUCTION_32B"
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |     jwt_algorithm: str = "HS256"
+40 |     jwt_expire_minutes: int = 60
+   |
+
+S105 Possible hardcoded password assigned to: "default_admin_password"
+  --> backend\app\core\config.py:45:35
+   |
+43 |     sandbox_roots: str = str((REPO_ROOT / "sandbox").resolve())
+44 |     default_admin_user: str = "admin"
+45 |     default_admin_password: str = "ChangeMeNow123!"
+   |                                   ^^^^^^^^^^^^^^^^^
+46 |     webhook_url: str = ""
+47 |     web_decoy_host: str = "127.0.0.1"
+   |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:113:30
+    |
+111 |     if cfg.get("enabled", True) is False:
+112 |         return None
+113 |     if event.token_status != "active":
+    |                              ^^^^^^^^
+114 |         return None
+115 |     return RuleMatch(
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:134:62
+    |
+132 |     """R2: Repeated touch of the same token by the same identity within window_minutes."""
+133 |     cfg = rules_cfg.get("rules", {}).get("R2_repeated_touch", {})
+134 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+135 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:165:62
+    |
+163 |     """R3: Multi-token touch by the same identity within window_minutes."""
+164 |     cfg = rules_cfg.get("rules", {}).get("R3_multi_token", {})
+165 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+166 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:204:62
+    |
+202 |     """R4: Suspicious ordered sequence of token categories within window_minutes."""
+203 |     cfg = rules_cfg.get("rules", {}).get("R4_suspicious_sequence", {})
+204 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+205 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:237:62
+    |
+235 |     """R5: Off-hours or unusual-host context."""
+236 |     cfg = rules_cfg.get("rules", {}).get("R5_off_hours_or_unusual_host", {})
+237 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+238 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\app\pipeline\detect.py:264:62
+    |
+262 |     """R6: Enumeration (>= N distinct tokens in a short burst window)."""
+263 |     cfg = rules_cfg.get("rules", {}).get("R6_enumeration", {})
+264 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+265 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\tokens\generators.py:176:22
+    |
+174 |     """Dispatch generator by token_type."""
+175 |     cat = category or token_type
+176 |     if token_type == "file_decoy":
+    |                      ^^^^^^^^^^^^
+177 |         return generate_file_decoy(name, category=cat, metadata=metadata)
+178 |     if token_type == "credential_file":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\tokens\generators.py:178:22
+    |
+176 |     if token_type == "file_decoy":
+177 |         return generate_file_decoy(name, category=cat, metadata=metadata)
+178 |     if token_type == "credential_file":
+    |                      ^^^^^^^^^^^^^^^^^
+179 |         return generate_credential_file(name, metadata=metadata)
+180 |     if token_type == "db_decoy":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\tokens\generators.py:180:22
+    |
+178 |     if token_type == "credential_file":
+179 |         return generate_credential_file(name, metadata=metadata)
+180 |     if token_type == "db_decoy":
+    |                      ^^^^^^^^^^
+181 |         return generate_db_decoy(name, metadata=metadata)
+182 |     if token_type == "web_decoy":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\app\tokens\generators.py:182:22
+    |
+180 |     if token_type == "db_decoy":
+181 |         return generate_db_decoy(name, metadata=metadata)
+182 |     if token_type == "web_decoy":
+    |                      ^^^^^^^^^^^
+183 |         return generate_web_decoy(name, metadata=metadata)
+184 |     raise ValueError(f"Unsupported token_type: {token_type}")
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+  --> backend\build\lib\app\api\v1\auth.py:37:23
+   |
+35 | class TokenResponse(BaseModel):
+36 |     access_token: str
+37 |     token_type: str = "bearer"
+   |                       ^^^^^^^^
+38 |     username: str
+39 |     role: str
+   |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\api\v1\honeytokens.py:162:34
+    |
+160 |             tok.status = "expired"
+161 |             await _unregister_fs_deployments(db, tok.id, request)
+162 |             if tok.token_type == "db_decoy":
+    |                                  ^^^^^^^^^^
+163 |                 await deactivate_db_decoys(db, tok.id)
+164 |             expired_count += 1
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\api\v1\honeytokens.py:218:30
+    |
+216 |         target_path_str = str(dest)
+217 |
+218 |     elif token.token_type == "db_decoy":
+    |                              ^^^^^^^^^^
+219 |         meta = json.loads(token.metadata_json)
+220 |         record_key = meta["record_key"]
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\api\v1\honeytokens.py:225:30
+    |
+223 |         target_path_str = f"db_decoy_records:{record_key}"
+224 |
+225 |     elif token.token_type == "web_decoy":
+    |                              ^^^^^^^^^^^
+226 |         target_type = "web"
+227 |         target_path_str = f"/decoy/{token.marker_id}"
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\api\v1\honeytokens.py:293:28
+    |
+291 |     token.status = "inactive"
+292 |     await _unregister_fs_deployments(db, token.id, request)
+293 |     if token.token_type == "db_decoy":
+    |                            ^^^^^^^^^^
+294 |         await deactivate_db_decoys(db, token.id)
+295 |     await append_audit_entry(
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\api\v1\honeytokens.py:337:28
+    |
+335 |         dep.deactivated_at = utc_now()
+336 |
+337 |     if token.token_type == "db_decoy":
+    |                            ^^^^^^^^^^
+338 |         await delete_db_decoys(db, token.id)
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+  --> backend\build\lib\app\collectors\web_decoy.py:65:34
+   |
+63 |     stmt = select(Honeytoken).where(
+64 |         Honeytoken.marker_id == marker_id,
+65 |         Honeytoken.token_type == "web_decoy",
+   |                                  ^^^^^^^^^^^
+66 |         Honeytoken.status == "active",
+67 |     )
+   |
+
+S105 Possible hardcoded password assigned to: "jwt_secret"
+  --> backend\build\lib\app\core\config.py:38:23
+   |
+36 |     port: int = 8000
+37 |     db_url: str = f"sqlite+aiosqlite:///{(REPO_ROOT / 'hitd.db').as_posix()}"
+38 |     jwt_secret: str = "DEV_ONLY_INSECURE_SECRET_CHANGE_IN_PRODUCTION_32B"
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |     jwt_algorithm: str = "HS256"
+40 |     jwt_expire_minutes: int = 60
+   |
+
+S105 Possible hardcoded password assigned to: "default_admin_password"
+  --> backend\build\lib\app\core\config.py:45:35
+   |
+43 |     sandbox_roots: str = str((REPO_ROOT / "sandbox").resolve())
+44 |     default_admin_user: str = "admin"
+45 |     default_admin_password: str = "ChangeMeNow123!"
+   |                                   ^^^^^^^^^^^^^^^^^
+46 |     webhook_url: str = ""
+47 |     web_decoy_host: str = "127.0.0.1"
+   |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:113:30
+    |
+111 |     if cfg.get("enabled", True) is False:
+112 |         return None
+113 |     if event.token_status != "active":
+    |                              ^^^^^^^^
+114 |         return None
+115 |     return RuleMatch(
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:134:62
+    |
+132 |     """R2: Repeated touch of the same token by the same identity within window_minutes."""
+133 |     cfg = rules_cfg.get("rules", {}).get("R2_repeated_touch", {})
+134 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+135 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:165:62
+    |
+163 |     """R3: Multi-token touch by the same identity within window_minutes."""
+164 |     cfg = rules_cfg.get("rules", {}).get("R3_multi_token", {})
+165 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+166 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:204:62
+    |
+202 |     """R4: Suspicious ordered sequence of token categories within window_minutes."""
+203 |     cfg = rules_cfg.get("rules", {}).get("R4_suspicious_sequence", {})
+204 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+205 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:237:62
+    |
+235 |     """R5: Off-hours or unusual-host context."""
+236 |     cfg = rules_cfg.get("rules", {}).get("R5_off_hours_or_unusual_host", {})
+237 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+238 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_status"
+   --> backend\build\lib\app\pipeline\detect.py:264:62
+    |
+262 |     """R6: Enumeration (>= N distinct tokens in a short burst window)."""
+263 |     cfg = rules_cfg.get("rules", {}).get("R6_enumeration", {})
+264 |     if not cfg.get("enabled", True) or event.token_status != "active":
+    |                                                              ^^^^^^^^
+265 |         return None
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\tokens\generators.py:176:22
+    |
+174 |     """Dispatch generator by token_type."""
+175 |     cat = category or token_type
+176 |     if token_type == "file_decoy":
+    |                      ^^^^^^^^^^^^
+177 |         return generate_file_decoy(name, category=cat, metadata=metadata)
+178 |     if token_type == "credential_file":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\tokens\generators.py:178:22
+    |
+176 |     if token_type == "file_decoy":
+177 |         return generate_file_decoy(name, category=cat, metadata=metadata)
+178 |     if token_type == "credential_file":
+    |                      ^^^^^^^^^^^^^^^^^
+179 |         return generate_credential_file(name, metadata=metadata)
+180 |     if token_type == "db_decoy":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\tokens\generators.py:180:22
+    |
+178 |     if token_type == "credential_file":
+179 |         return generate_credential_file(name, metadata=metadata)
+180 |     if token_type == "db_decoy":
+    |                      ^^^^^^^^^^
+181 |         return generate_db_decoy(name, metadata=metadata)
+182 |     if token_type == "web_decoy":
+    |
+
+S105 Possible hardcoded password assigned to: "token_type"
+   --> backend\build\lib\app\tokens\generators.py:182:22
+    |
+180 |     if token_type == "db_decoy":
+181 |         return generate_db_decoy(name, metadata=metadata)
+182 |     if token_type == "web_decoy":
+    |                      ^^^^^^^^^^^
+183 |         return generate_web_decoy(name, metadata=metadata)
+184 |     raise ValueError(f"Unsupported token_type: {token_type}")
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_type"
+   --> backend\tests\integration\test_m2_correlation_scoring.py:144:13
+    |
+142 |             id="sync-tok-1",
+143 |             name="Sync Cred",
+144 |             token_type="credential_file",
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+145 |             category="credential_file",
+146 |             status="active",
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\integration\test_m2_correlation_scoring.py:158:17
+    |
+156 |             sess,
+157 |             EventIngestIn(
+158 |                 token_id="sync-tok-1",
+    |                 ^^^^^^^^^^^^^^^^^^^^^
+159 |                 event_type="modify",
+160 |                 identity="mallory",
+    |
+
+S107 Possible hardcoded password assigned to function default: "token_id"
+  --> backend\tests\unit\test_detection_and_scoring.py:30:21
+   |
+28 |     *,
+29 |     ts: datetime,
+30 |     token_id: str = "tok-1",
+   |                     ^^^^^^^
+31 |     category: str = "file_decoy",
+32 |     status: str = "active",
+   |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+  --> backend\tests\unit\test_detection_and_scoring.py:94:31
+   |
+92 |     _, rules_cfg, _ = configs
+93 |     t0 = datetime(2026, 11, 25, 10, 0, tzinfo=UTC)
+94 |     same_tok = [_ev(1, ts=t0, token_id="t1"), _ev(2, ts=t0 + timedelta(minutes=5), token_id="t1")]
+   |                               ^^^^^^^^^^^^^
+95 |     assert evaluate_r3(same_tok[-1], same_tok, rules_cfg) is None
+   |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+  --> backend\tests\unit\test_detection_and_scoring.py:94:84
+   |
+92 |     _, rules_cfg, _ = configs
+93 |     t0 = datetime(2026, 11, 25, 10, 0, tzinfo=UTC)
+94 |     same_tok = [_ev(1, ts=t0, token_id="t1"), _ev(2, ts=t0 + timedelta(minutes=5), token_id="t1")]
+   |                                                                                    ^^^^^^^^^^^^^
+95 |     assert evaluate_r3(same_tok[-1], same_tok, rules_cfg) is None
+   |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+  --> backend\tests\unit\test_detection_and_scoring.py:97:31
+   |
+95 |     assert evaluate_r3(same_tok[-1], same_tok, rules_cfg) is None
+96 |
+97 |     two_toks = [_ev(1, ts=t0, token_id="t1"), _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2")]
+   |                               ^^^^^^^^^^^^^
+98 |     m = evaluate_r3(two_toks[-1], two_toks, rules_cfg)
+99 |     assert m is not None and m.rule_id == "R3_multi_token"
+   |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+  --> backend\tests\unit\test_detection_and_scoring.py:97:84
+   |
+95 |     assert evaluate_r3(same_tok[-1], same_tok, rules_cfg) is None
+96 |
+97 |     two_toks = [_ev(1, ts=t0, token_id="t1"), _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2")]
+   |                                                                                    ^^^^^^^^^^^^^
+98 |     m = evaluate_r3(two_toks[-1], two_toks, rules_cfg)
+99 |     assert m is not None and m.rule_id == "R3_multi_token"
+   |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:107:23
+    |
+105 |     # Wrong order -> negative
+106 |     wrong = [
+107 |         _ev(1, ts=t0, token_id="t1", category="db_decoy"),
+    |                       ^^^^^^^^^^^^^
+108 |         _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2", category="credential_file"),
+109 |     ]
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:108:46
+    |
+106 |     wrong = [
+107 |         _ev(1, ts=t0, token_id="t1", category="db_decoy"),
+108 |         _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2", category="credential_file"),
+    |                                              ^^^^^^^^^^^^^
+109 |     ]
+110 |     assert evaluate_r4(wrong[-1], wrong, rules_cfg) is None
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:114:23
+    |
+112 |     # Correct progression -> positive
+113 |     right = [
+114 |         _ev(1, ts=t0, token_id="t1", category="file_decoy"),
+    |                       ^^^^^^^^^^^^^
+115 |         _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2", category="credential_file"),
+116 |         _ev(3, ts=t0 + timedelta(minutes=10), token_id="t3", category="db_decoy"),
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:115:46
+    |
+113 |     right = [
+114 |         _ev(1, ts=t0, token_id="t1", category="file_decoy"),
+115 |         _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2", category="credential_file"),
+    |                                              ^^^^^^^^^^^^^
+116 |         _ev(3, ts=t0 + timedelta(minutes=10), token_id="t3", category="db_decoy"),
+117 |     ]
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:116:47
+    |
+114 |         _ev(1, ts=t0, token_id="t1", category="file_decoy"),
+115 |         _ev(2, ts=t0 + timedelta(minutes=5), token_id="t2", category="credential_file"),
+116 |         _ev(3, ts=t0 + timedelta(minutes=10), token_id="t3", category="db_decoy"),
+    |                                               ^^^^^^^^^^^^^
+117 |     ]
+118 |     m = evaluate_r4(right[-1], right, rules_cfg)
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:183:23
+    |
+181 |     t0 = datetime(2026, 11, 25, 10, 0, tzinfo=UTC)
+182 |     evs = [
+183 |         _ev(1, ts=t0, token_id="t1"),
+    |                       ^^^^^^^^^^^^^
+184 |         _ev(2, ts=t0 + timedelta(minutes=20), token_id="t2"),
+185 |         _ev(3, ts=t0 + timedelta(minutes=95), token_id="t3"),  # gap 75 min > 60 min
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:184:47
+    |
+182 |     evs = [
+183 |         _ev(1, ts=t0, token_id="t1"),
+184 |         _ev(2, ts=t0 + timedelta(minutes=20), token_id="t2"),
+    |                                               ^^^^^^^^^^^^^
+185 |         _ev(3, ts=t0 + timedelta(minutes=95), token_id="t3"),  # gap 75 min > 60 min
+186 |     ]
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:185:47
+    |
+183 |         _ev(1, ts=t0, token_id="t1"),
+184 |         _ev(2, ts=t0 + timedelta(minutes=20), token_id="t2"),
+185 |         _ev(3, ts=t0 + timedelta(minutes=95), token_id="t3"),  # gap 75 min > 60 min
+    |                                               ^^^^^^^^^^^^^
+186 |     ]
+187 |     clusters = cluster_events_into_incidents(evs, incident_window_minutes=60)
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:196:24
+    |
+194 |     default_cfg, rules_cfg, scoring_cfg = configs
+195 |     t0 = datetime(2026, 11, 25, 10, 0, tzinfo=UTC)  # work hours, known host
+196 |     ev = _ev(1, ts=t0, token_id="t1", category="file_decoy", identity="alice", host_id="ws-alice-01")
+    |                        ^^^^^^^^^^^^^
+197 |     hits = evaluate_all_rules(ev, [ev], rules_cfg, default_cfg)
+198 |     res = compute_incident_score([ev], hits, scoring_cfg, rules_cfg, default_cfg)
+    |
+
+S106 Possible hardcoded password assigned to argument: "token_id"
+   --> backend\tests\unit\test_detection_and_scoring.py:213:9
+    |
+211 |         2,
+212 |         ts=t0,
+213 |         token_id="t1",
+    |         ^^^^^^^^^^^^^
+214 |         category="file_decoy",
+215 |         identity="backup-svc",
+    |
+
+S105 Possible hardcoded password assigned to: "secret"
+  --> backend\tests\unit\test_m4_security.py:49:14
+   |
+48 | def test_collector_hmac_signature_and_replay_window() -> None:
+49 |     secret = "collector_secret_abc123"
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+50 |     ts_now = str(int(time.time()))
+51 |     body = b'{"token_id":"t1","event_type":"read"}'
+   |
+
+Found 56 errors.

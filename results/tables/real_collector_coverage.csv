@@ -1,0 +1,22 @@
+os,collector,token_type,action,event_received,mapped_event_type,alert_generated,action_to_event_ms,action_to_alert_ms,notes
+Windows 11,watchdog_fs,file_decoy,open,NO,NONE,NO,NA,NA,Windows ReadDirectoryChangesW does not emit open-only handle events
+Windows 11,watchdog_fs,file_decoy,read,NO,NONE,NO,NA,NA,Windows ReadDirectoryChangesW does not emit file read events without SACL/ETW
+Windows 11,watchdog_fs,file_decoy,copy,NO,NONE,NO,NA,NA,Copying source decoy only reads src and writes an unregistered destination path
+Windows 11,watchdog_fs,file_decoy,modify,YES,modify,NO,154.96,NA,Watchdog detects modified content
+Windows 11,watchdog_fs,file_decoy,move,YES,move,NO,181.50,NA,Watchdog reports FileMovedEvent for registered src_path
+Windows 11,watchdog_fs,file_decoy,delete,YES,delete,YES,144.91,144.91,Watchdog reports FileDeletedEvent for registered decoy path
+Windows 11,watchdog_fs,file_decoy,rapid_enumeration_read_only,NO,NONE,NO,NA,NA,Read-only sweep of 4 tokens produces zero watchdog events on Windows
+Windows 11,watchdog_fs,file_decoy,rapid_enumeration_modify,YES,modify,YES,205.35,205.35,Mutating sweep across 4 tokens triggers R3+R6 enumeration alerts
+Windows 11,watchdog_fs,credential_file,open,NO,NONE,NO,NA,NA,Windows ReadDirectoryChangesW does not emit open events
+Windows 11,watchdog_fs,credential_file,read,NO,NONE,NO,NA,NA,Windows ReadDirectoryChangesW does not emit read events
+Windows 11,watchdog_fs,credential_file,modify,YES,modify,YES,152.63,152.63,Watchdog detects modification of credential decoy (sensitivity=5.0 -> alert)
+Windows 11,watchdog_fs,credential_file,delete,YES,delete,NO,184.61,NA,Watchdog detects deletion of credential decoy
+Windows 11,db_decoy_wrapper,db_decoy,query,YES,query,YES,101.95,101.95,Application-level DB decoy wrapper emits query event directly (sensitivity=4.0)
+Windows 11,web_decoy_endpoint,web_decoy,http_request,YES,http_request,NO,93.15,NA,FastAPI web decoy route emits http_request event (single hit below high-score threshold)
+Linux (WSL2/Docker),watchdog_inotify,file_decoy,open,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,file_decoy,read,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,file_decoy,modify,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,file_decoy,move,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,file_decoy,delete,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,credential_file,open,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
+Linux (WSL2/Docker),watchdog_inotify,credential_file,read,NOT_RUN,NOT_RUN,NOT_RUN,NA,NA,UNAVAILABLE_ON_HOST: No WSL2 distro installed and no running Docker/Podman Linux VM on host
