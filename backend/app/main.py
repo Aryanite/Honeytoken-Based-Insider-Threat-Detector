@@ -1,42 +1,99 @@
-"""FastAPI application entrypoint."""
+"""FastAPI application entrypoint with lifespan-managed DB, queue worker, and file watcher."""
 
 from __future__ import annotations
+
+import asyncio
+import contextlib
+import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
+from app.collectors.file_watcher import FileWatcherService, SandboxWatchRegistry
 from app.core.config import get_settings
-from app.core.logging import configure_logging
+from app.core.logging import configure_logging, sanitize_log_value
 from app.core.time import utc_now
+from app.db.session import create_engine_and_sessionmaker, init_db
+from app.schemas import EventIngestIn
+from app.services.ingest_service import ingest_event
 
 configure_logging()
-settings = get_settings()
-
-app = FastAPI(
-    title="Honeytoken Insider Threat Detector (HITD)",
-    version="0.1.0",
-    description="Lightweight, defensive, explainable honeytoken-based insider threat detection platform.",
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+logger = logging.getLogger("hitd.main")
 
 
-@app.get("/health", tags=["system"])
-async def health() -> dict[str, str]:
-    """Liveness check endpoint."""
-    return {
-        "status": "ok",
-        "service": "hitd",
-        "version": "0.1.0",
-        "ts_utc": utc_now().isoformat(),
-    }
+async def _ingestion_worker(app: FastAPI) -> None:
+    queue: asyncio.Queue[EventIngestIn] = app.state.ingest_queue
+    session_maker = app.state.session_maker
+    while True:
+        item = await queue.get()
+        try:
+            async with session_maker() as session:
+                await ingest_event(session, item)
+        except Exception as exc:
+            logger.error("Ingestion worker error: %s", sanitize_log_value(exc))
+        finally:
+            queue.task_done()
 
 
-app.include_router(api_router, prefix="/api/v1")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    engine, session_maker = create_engine_and_sessionmaker(settings.db_url)
+    app.state.engine = engine
+    app.state.session_maker = session_maker
+    await init_db(engine)
+
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[EventIngestIn] = asyncio.Queue()
+    registry = SandboxWatchRegistry()
+
+    app.state.ingest_queue = queue
+    app.state.watch_registry = registry
+
+    worker_task = asyncio.create_task(_ingestion_worker(app))
+    watcher = FileWatcherService(settings.sandbox_root_paths, registry, queue, loop)
+    watcher.start()
+    app.state.watcher = watcher
+
+    try:
+        yield
+    finally:
+        watcher.stop()
+        worker_task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await worker_task
+        await engine.dispose()
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    application = FastAPI(
+        title="Honeytoken Insider Threat Detector (HITD)",
+        version="0.1.0",
+        description="Lightweight, defensive, explainable honeytoken-based insider threat detection platform.",
+        lifespan=lifespan,
+    )
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @application.get("/health", tags=["system"])
+    async def health() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "service": "hitd",
+            "version": "0.1.0",
+            "ts_utc": utc_now().isoformat(),
+        }
+
+    application.include_router(api_router, prefix="/api/v1")
+    return application
+
+
+app = create_app()

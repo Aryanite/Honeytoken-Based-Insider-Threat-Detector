@@ -16,7 +16,8 @@ monitoring:
 correlation:
   incident_window_minutes: 60
   dedupe_window_minutes: 10
-  alert_threshold_score: 20.0
+  group_by_host: false
+  alert_threshold_score: 25.0
 
 working_hours:
   timezone: "UTC"
