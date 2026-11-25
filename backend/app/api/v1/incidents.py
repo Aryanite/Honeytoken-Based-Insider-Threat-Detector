@@ -1,4 +1,4 @@
-"""Incidents API router: list, detail, timeline, notes, status workflow, JSON/Markdown export."""
+"""Incidents API router with RBAC and audit logging."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.deps import ActorContext, require_roles
 from app.db.models import Event, Incident, IncidentEvent, Note, RuleHit
 from app.db.session import get_db
 from app.schemas import (
@@ -20,6 +21,7 @@ from app.schemas import (
     NoteOut,
     RuleHitOut,
 )
+from app.services.audit_service import append_audit_entry
 
 router = APIRouter(prefix="/incidents", tags=["incidents"])
 
@@ -27,6 +29,7 @@ router = APIRouter(prefix="/incidents", tags=["incidents"])
 @router.get("", response_model=list[IncidentOut])
 async def list_incidents(
     status_filter: str | None = None,
+    _actor: ActorContext = Depends(require_roles("viewer", "analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ) -> list[IncidentOut]:
     stmt = select(Incident).order_by(Incident.last_seen_utc.desc())
@@ -83,7 +86,11 @@ async def _build_detail(db: AsyncSession, inc: Incident) -> IncidentDetailOut:
 
 
 @router.get("/{incident_id}", response_model=IncidentDetailOut)
-async def get_incident(incident_id: str, db: AsyncSession = Depends(get_db)) -> IncidentDetailOut:
+async def get_incident(
+    incident_id: str,
+    _actor: ActorContext = Depends(require_roles("viewer", "analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
+) -> IncidentDetailOut:
     inc = await db.get(Incident, incident_id)
     if inc is None:
         raise HTTPException(status_code=404, detail="Incident not found")
@@ -94,12 +101,22 @@ async def get_incident(incident_id: str, db: AsyncSession = Depends(get_db)) -> 
 async def update_incident_status(
     incident_id: str,
     payload: IncidentStatusUpdate,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ) -> IncidentOut:
     inc = await db.get(Incident, incident_id)
     if inc is None:
         raise HTTPException(status_code=404, detail="Incident not found")
     inc.status = payload.status
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="incident.status_update",
+        resource_type="incident",
+        resource_id=inc.id,
+        details={"status": payload.status},
+    )
     await db.commit()
     await db.refresh(inc)
     return IncidentOut.model_validate(inc)
@@ -109,6 +126,7 @@ async def update_incident_status(
 async def add_incident_note(
     incident_id: str,
     payload: NoteCreate,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ) -> NoteOut:
     inc = await db.get(Incident, incident_id)
@@ -117,23 +135,33 @@ async def add_incident_note(
     note = Note(
         id=str(uuid4()),
         incident_id=inc.id,
-        author="analyst",
+        author=actor.actor,
         body=payload.body,
         is_false_positive_tag=payload.is_false_positive_tag,
     )
     if payload.is_false_positive_tag:
         inc.status = "false_positive"
-    session_note = note
-    db.add(session_note)
+    db.add(note)
+    await db.flush()
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="incident.note_add",
+        resource_type="incident",
+        resource_id=inc.id,
+        details={"note_id": note.id, "is_false_positive_tag": payload.is_false_positive_tag},
+    )
     await db.commit()
-    await db.refresh(session_note)
-    return NoteOut.model_validate(session_note)
+    await db.refresh(note)
+    return NoteOut.model_validate(note)
 
 
 @router.get("/{incident_id}/export")
 async def export_incident(
     incident_id: str,
     fmt: str = "json",
+    _actor: ActorContext = Depends(require_roles("viewer", "analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ):
     inc = await db.get(Incident, incident_id)
@@ -160,7 +188,9 @@ async def export_incident(
         lines.append("")
         lines.append("## Timeline")
         for ev in detail.events:
-            lines.append(f"- {ev.ts_utc.isoformat()} | token=`{ev.token_id}` | type=`{ev.event_type}` | source=`{ev.source}`")
+            lines.append(
+                f"- {ev.ts_utc.isoformat()} | token=`{ev.token_id}` | type=`{ev.event_type}` | source=`{ev.source}`"
+            )
         return Response(content="\n".join(lines), media_type="text/markdown")
 
     return detail

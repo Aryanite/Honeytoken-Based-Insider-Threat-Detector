@@ -1,4 +1,4 @@
-"""Honeytokens API router: CRUD, deployment, activation/deactivation, expiry, secure deletion."""
+"""Honeytokens API router with RBAC and audit logging."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.deps import ActorContext, require_roles
 from app.collectors.db_decoy_wrapper import (
     deactivate_db_decoys,
     delete_db_decoys,
@@ -22,6 +23,7 @@ from app.core.time import ensure_utc, utc_now
 from app.db.models import Deployment, Honeytoken
 from app.db.session import get_db
 from app.schemas import DeploymentOut, DeployRequest, HoneytokenCreate, HoneytokenOut
+from app.services.audit_service import append_audit_entry
 from app.tokens.deployer import deploy_file_artifact, secure_delete_artifact
 from app.tokens.generators import generate_token_artifact
 from app.tokens.safety import PathConfinementError, TokenSafetyError
@@ -76,6 +78,7 @@ async def _unregister_fs_deployments(db: AsyncSession, token_id: str, request: R
 @router.post("", response_model=HoneytokenOut, status_code=status.HTTP_201_CREATED)
 async def create_honeytoken(
     payload: HoneytokenCreate,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ) -> HoneytokenOut:
     category = payload.category or payload.token_type
@@ -102,16 +105,29 @@ async def create_honeytoken(
         artifact_content=artifact.content,
         metadata_json=json.dumps(artifact.metadata),
         expires_at=ensure_utc(payload.expires_at),
-        created_by="system",
+        created_by=actor.actor,
     )
     db.add(token)
+    await db.flush()
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.create",
+        resource_type="honeytoken",
+        resource_id=token.id,
+        details={"token_type": token.token_type, "category": token.category},
+    )
     await db.commit()
     await db.refresh(token)
     return _to_out(token)
 
 
 @router.get("", response_model=list[HoneytokenOut])
-async def list_honeytokens(db: AsyncSession = Depends(get_db)) -> list[HoneytokenOut]:
+async def list_honeytokens(
+    _actor: ActorContext = Depends(require_roles("viewer", "analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
+) -> list[HoneytokenOut]:
     rows = (
         await db.execute(
             select(Honeytoken)
@@ -123,7 +139,11 @@ async def list_honeytokens(db: AsyncSession = Depends(get_db)) -> list[Honeytoke
 
 
 @router.post("/expire-sweep", response_model=dict)
-async def sweep_expired_tokens(request: Request, db: AsyncSession = Depends(get_db)) -> dict[str, int]:
+async def sweep_expired_tokens(
+    request: Request,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, int]:
     now = utc_now()
     rows = (
         await db.execute(
@@ -142,6 +162,15 @@ async def sweep_expired_tokens(request: Request, db: AsyncSession = Depends(get_
             if tok.token_type == "db_decoy":
                 await deactivate_db_decoys(db, tok.id)
             expired_count += 1
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.expire_sweep",
+        resource_type="honeytoken",
+        resource_id="sweep",
+        details={"expired": expired_count},
+    )
     await db.commit()
     return {"expired": expired_count}
 
@@ -151,6 +180,7 @@ async def deploy_honeytoken(
     token_id: str,
     payload: DeployRequest,
     request: Request,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
     db: AsyncSession = Depends(get_db),
 ) -> DeploymentOut:
     token = await db.get(Honeytoken, token_id)
@@ -210,17 +240,39 @@ async def deploy_honeytoken(
         status="active",
     )
     db.add(dep)
+    await db.flush()
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.deploy",
+        resource_type="deployment",
+        resource_id=dep.id,
+        details={"token_id": token.id, "target_type": target_type, "target_path": target_path_str},
+    )
     await db.commit()
     await db.refresh(dep)
     return DeploymentOut.model_validate(dep)
 
 
 @router.post("/{token_id}/activate", response_model=HoneytokenOut)
-async def activate_honeytoken(token_id: str, db: AsyncSession = Depends(get_db)) -> HoneytokenOut:
+async def activate_honeytoken(
+    token_id: str,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
+) -> HoneytokenOut:
     token = await db.get(Honeytoken, token_id)
     if token is None or token.status == "deleted":
         raise HTTPException(status_code=404, detail="Honeytoken not found")
     token.status = "active"
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.activate",
+        resource_type="honeytoken",
+        resource_id=token.id,
+    )
     await db.commit()
     await db.refresh(token)
     return _to_out(token)
@@ -228,7 +280,10 @@ async def activate_honeytoken(token_id: str, db: AsyncSession = Depends(get_db))
 
 @router.post("/{token_id}/deactivate", response_model=HoneytokenOut)
 async def deactivate_honeytoken(
-    token_id: str, request: Request, db: AsyncSession = Depends(get_db)
+    token_id: str,
+    request: Request,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
 ) -> HoneytokenOut:
     token = await db.get(Honeytoken, token_id)
     if token is None or token.status == "deleted":
@@ -237,6 +292,14 @@ async def deactivate_honeytoken(
     await _unregister_fs_deployments(db, token.id, request)
     if token.token_type == "db_decoy":
         await deactivate_db_decoys(db, token.id)
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.deactivate",
+        resource_type="honeytoken",
+        resource_id=token.id,
+    )
     await db.commit()
     await db.refresh(token)
     return _to_out(token)
@@ -244,7 +307,10 @@ async def deactivate_honeytoken(
 
 @router.delete("/{token_id}", response_model=dict)
 async def delete_honeytoken(
-    token_id: str, request: Request, db: AsyncSession = Depends(get_db)
+    token_id: str,
+    request: Request,
+    actor: ActorContext = Depends(require_roles("analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
     token = await db.get(Honeytoken, token_id)
     if token is None or token.status == "deleted":
@@ -273,15 +339,25 @@ async def delete_honeytoken(
 
     token.status = "deleted"
     token.artifact_content = ""
+    await append_audit_entry(
+        db,
+        actor=actor.actor,
+        actor_role=actor.role,
+        action="honeytoken.delete",
+        resource_type="honeytoken",
+        resource_id=token.id,
+        details={"files_wiped": files_wiped},
+    )
     await db.commit()
     return {"deleted": token_id, "files_wiped": files_wiped}
 
 
 @router.post("/db-decoy/query", response_model=dict)
 async def trigger_db_decoy_query(
-    payload: DbDecoyQueryIn, db: AsyncSession = Depends(get_db)
+    payload: DbDecoyQueryIn,
+    _actor: ActorContext = Depends(require_roles("analyst", "admin")),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
-    """Local wrapper endpoint demonstrating parameterized DB decoy query detection."""
     rec, ingest_res = await query_db_decoy(
         db,
         payload.record_key,

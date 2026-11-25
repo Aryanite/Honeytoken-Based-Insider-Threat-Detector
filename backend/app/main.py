@@ -10,15 +10,20 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from sqlalchemy import select
+
 from app.api.v1.router import api_router
 from app.collectors.db_decoy_wrapper import DbDecoyRecord  # noqa: F401
 from app.collectors.file_watcher import FileWatcherService, SandboxWatchRegistry
 from app.collectors.web_decoy import router as web_decoy_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging, sanitize_log_value
+from app.core.security import hash_password
 from app.core.time import utc_now
+from app.db.models import User
 from app.db.session import create_engine_and_sessionmaker, init_db
 from app.schemas import EventIngestIn
+from app.services.audit_service import append_audit_entry
 from app.services.ingest_service import ingest_event
 
 configure_logging()
@@ -46,6 +51,29 @@ async def lifespan(app: FastAPI):
     app.state.engine = engine
     app.state.session_maker = session_maker
     await init_db(engine)
+
+    # Seed initial admin user if users table is empty
+    async with session_maker() as session:
+        existing = (await session.execute(select(User.id).limit(1))).scalar_one_or_none()
+        if existing is None:
+            admin = User(
+                username=settings.default_admin_user,
+                password_hash=hash_password(settings.default_admin_password),
+                role="admin",
+                is_active=True,
+            )
+            session.add(admin)
+            await session.flush()
+            await append_audit_entry(
+                session,
+                actor="system",
+                actor_role="system",
+                action="bootstrap.admin_created",
+                resource_type="user",
+                resource_id=admin.id,
+                details={"username": admin.username},
+            )
+            await session.commit()
 
     loop = asyncio.get_running_loop()
     queue: asyncio.Queue[EventIngestIn] = asyncio.Queue()

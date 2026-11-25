@@ -11,6 +11,16 @@ from app.core.config import get_settings
 from app.main import create_app
 
 
+def _auth_headers(client: TestClient) -> dict[str, str]:
+    settings = get_settings()
+    resp = client.post(
+        "/api/v1/auth/login",
+        json={"username": settings.default_admin_user, "password": settings.default_admin_password},
+    )
+    assert resp.status_code == 200, resp.text
+    return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+
+
 def test_m1_vertical_slice_file_touch_generates_alert(tmp_path: Path, monkeypatch) -> None:
     sandbox_dir = tmp_path / "sandbox"
     sandbox_dir.mkdir()
@@ -22,36 +32,36 @@ def test_m1_vertical_slice_file_touch_generates_alert(tmp_path: Path, monkeypatc
 
     app = create_app()
     with TestClient(app) as client:
-        # 1. Create file decoy token via API
+        headers = _auth_headers(client)
+
         create_resp = client.post(
             "/api/v1/honeytokens",
             json={"name": "Q4 Payroll Forecast", "token_type": "file_decoy", "category": "financial_file"},
+            headers=headers,
         )
         assert create_resp.status_code == 201, create_resp.text
         token = create_resp.json()
         token_id = token["id"]
         assert token["status"] == "draft"
 
-        # 2. Deploy token to sandbox directory
         deploy_resp = client.post(
             f"/api/v1/honeytokens/{token_id}/deploy",
             json={"target_path": "finance/q4_payroll.csv", "host_id": "ws-test-01", "assigned_identity": "insider-alice"},
+            headers=headers,
         )
         assert deploy_resp.status_code == 201, deploy_resp.text
         deployed_path = Path(deploy_resp.json()["target_path"])
         assert deployed_path.exists()
 
-        # 3. Real file touch on disk (3 touches trigger R1 + R2 -> crosses alert threshold deterministically at any hour)
         for i in range(3):
             time.sleep(0.15)
             with deployed_path.open("a", encoding="utf-8") as fh:
                 fh.write(f"\n# accessed {i}\n")
 
-        # 4. Wait up to 3 seconds for watchdog -> asyncio.Queue -> pipeline -> alert row
         alerts = []
         deadline = time.monotonic() + 3.0
         while time.monotonic() < deadline:
-            resp = client.get("/api/v1/alerts")
+            resp = client.get("/api/v1/alerts", headers=headers)
             assert resp.status_code == 200
             alerts = resp.json()
             if alerts:
@@ -64,7 +74,7 @@ def test_m1_vertical_slice_file_touch_generates_alert(tmp_path: Path, monkeypatc
         assert alert["status"] == "open"
         assert alert["synthetic"] is False
 
-        events_resp = client.get("/api/v1/events")
+        events_resp = client.get("/api/v1/events", headers=headers)
         assert events_resp.status_code == 200
         events = events_resp.json()
         assert any(e["token_id"] == token_id and e["source"] == "file_watcher" for e in events)

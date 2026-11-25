@@ -12,6 +12,16 @@ from app.core.time import utc_now
 from app.main import create_app
 
 
+def _auth_headers(client: TestClient) -> dict[str, str]:
+    settings = get_settings()
+    resp = client.post(
+        "/api/v1/auth/login",
+        json={"username": settings.default_admin_user, "password": settings.default_admin_password},
+    )
+    assert resp.status_code == 200
+    return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+
+
 def test_all_four_token_types_and_lifecycle(tmp_path: Path, monkeypatch) -> None:
     sandbox_dir = tmp_path / "sandbox"
     sandbox_dir.mkdir()
@@ -23,51 +33,50 @@ def test_all_four_token_types_and_lifecycle(tmp_path: Path, monkeypatch) -> None
 
     app = create_app()
     with TestClient(app) as client:
-        # 1. file_decoy
+        headers = _auth_headers(client)
+
         f_tok = client.post(
-            "/api/v1/honeytokens", json={"name": "Merger Memo", "token_type": "file_decoy"}
+            "/api/v1/honeytokens", json={"name": "Merger Memo", "token_type": "file_decoy"}, headers=headers
         ).json()
         f_dep = client.post(
-            f"/api/v1/honeytokens/{f_tok['id']}/deploy", json={"target_path": "memo.txt"}
+            f"/api/v1/honeytokens/{f_tok['id']}/deploy", json={"target_path": "memo.txt"}, headers=headers
         )
         assert f_dep.status_code == 201
-        f_path = Path(f_dep.json()["target_path"])
-        assert f_path.exists()
+        assert Path(f_dep.json()["target_path"]).exists()
 
-        # 2. credential_file (.env)
         c_tok = client.post(
             "/api/v1/honeytokens",
             json={"name": "Prod Env", "token_type": "credential_file", "metadata": {"variant": "env"}},
+            headers=headers,
         ).json()
         c_dep = client.post(
-            f"/api/v1/honeytokens/{c_tok['id']}/deploy", json={"target_path": "creds/.env"}
+            f"/api/v1/honeytokens/{c_tok['id']}/deploy", json={"target_path": "creds/.env"}, headers=headers
         )
         assert c_dep.status_code == 201
         c_path = Path(c_dep.json()["target_path"])
         assert "AKIAHITDFAKE" in c_path.read_text(encoding="utf-8")
 
-        # 3. db_decoy
         d_tok = client.post(
-            "/api/v1/honeytokens", json={"name": "VIP Payroll Row", "token_type": "db_decoy"}
+            "/api/v1/honeytokens", json={"name": "VIP Payroll Row", "token_type": "db_decoy"}, headers=headers
         ).json()
         d_dep = client.post(
-            f"/api/v1/honeytokens/{d_tok['id']}/deploy", json={"target_path": "db_decoy_records"}
+            f"/api/v1/honeytokens/{d_tok['id']}/deploy", json={"target_path": "db_decoy_records"}, headers=headers
         )
         assert d_dep.status_code == 201
         record_key = d_dep.json()["target_path"].split(":", 1)[1]
         db_hit = client.post(
             "/api/v1/honeytokens/db-decoy/query",
             json={"record_key": record_key, "identity": "analyst-rogue", "host_id": "ws-99"},
+            headers=headers,
         )
         assert db_hit.status_code == 200
         assert db_hit.json()["found"] is True
 
-        # 4. web_decoy
         w_tok = client.post(
-            "/api/v1/honeytokens", json={"name": "Admin Backup Portal", "token_type": "web_decoy"}
+            "/api/v1/honeytokens", json={"name": "Admin Backup Portal", "token_type": "web_decoy"}, headers=headers
         ).json()
         w_dep = client.post(
-            f"/api/v1/honeytokens/{w_tok['id']}/deploy", json={"target_path": "/decoy"}
+            f"/api/v1/honeytokens/{w_tok['id']}/deploy", json={"target_path": "/decoy"}, headers=headers
         )
         assert w_dep.status_code == 201
         web_path = w_dep.json()["target_path"]
@@ -75,27 +84,14 @@ def test_all_four_token_types_and_lifecycle(tmp_path: Path, monkeypatch) -> None
         assert w_hit.status_code == 200
         assert w_hit.json()["reference"] == w_tok["marker_id"]
 
-        # Verify events from db_wrapper and web_decoy ingested
-        events = client.get("/api/v1/events").json()
+        events = client.get("/api/v1/events", headers=headers).json()
         sources = {e["source"] for e in events}
         assert {"db_wrapper", "web_decoy"}.issubset(sources)
 
-        # Deactivate web decoy -> 404 on subsequent request
-        deact = client.post(f"/api/v1/honeytokens/{w_tok['id']}/deactivate")
+        deact = client.post(f"/api/v1/honeytokens/{w_tok['id']}/deactivate", headers=headers)
         assert deact.status_code == 200 and deact.json()["status"] == "inactive"
         assert client.get(web_path).status_code == 404
 
-        # Expiration sweep test
-        exp_tok = client.post(
-            "/api/v1/honeytokens",
-            json={
-                "name": "Short Lived",
-                "token_type": "web_decoy",
-                "expires_at": (utc_now() + timedelta(seconds=1)).isoformat(),
-            },
-        ).json()
-        client.post(f"/api/v1/honeytokens/{exp_tok['id']}/deploy", json={"target_path": "/decoy"})
-        # Wait briefly or test already-expired deploy rejection
         past_tok = client.post(
             "/api/v1/honeytokens",
             json={
@@ -103,14 +99,14 @@ def test_all_four_token_types_and_lifecycle(tmp_path: Path, monkeypatch) -> None
                 "token_type": "file_decoy",
                 "expires_at": (utc_now() - timedelta(minutes=5)).isoformat(),
             },
+            headers=headers,
         ).json()
         past_dep = client.post(
-            f"/api/v1/honeytokens/{past_tok['id']}/deploy", json={"target_path": "expired.txt"}
+            f"/api/v1/honeytokens/{past_tok['id']}/deploy", json={"target_path": "expired.txt"}, headers=headers
         )
         assert past_dep.status_code == 400
 
-        # Secure delete wipes file from sandbox
-        del_resp = client.delete(f"/api/v1/honeytokens/{c_tok['id']}")
+        del_resp = client.delete(f"/api/v1/honeytokens/{c_tok['id']}", headers=headers)
         assert del_resp.status_code == 200
         assert del_resp.json()["files_wiped"] == 1
         assert not c_path.exists()

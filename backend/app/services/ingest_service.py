@@ -1,4 +1,4 @@
-"""Ingestion service: normalize -> store -> detect -> correlate -> score -> alert -> notify."""
+"""Ingestion service: normalize -> store -> detect -> correlate -> score -> alert -> notify -> SSE."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import load_yaml_config
+from app.core.logging import sanitize_log_value
+from app.core.security import pseudonymize_identity
 from app.core.time import ensure_utc, utc_now
 from app.db.models import (
     Alert,
@@ -27,6 +29,7 @@ from app.pipeline.correlate import events_correlate
 from app.pipeline.detect import NormalizedEvent, RuleMatch, evaluate_all_rules, evaluate_suppression
 from app.pipeline.score import compute_incident_score
 from app.schemas import EventIngestIn, IngestResultOut
+from app.services.sse_bus import broadcaster
 
 
 def _compute_raw_hash(payload: EventIngestIn, ts_iso: str) -> str:
@@ -63,9 +66,15 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     now = ensure_utc(payload.source_ts) if payload.synthetic and payload.source_ts else utc_now()
     assert now is not None
     event_id = str(uuid4())
-    raw_hash = _compute_raw_hash(payload, now.isoformat())
 
-    supp = evaluate_suppression(payload.identity, payload.host_id, now, rules_cfg)
+    clean_identity = sanitize_log_value(payload.identity, 128)
+    clean_host = sanitize_log_value(payload.host_id, 128) if payload.host_id else None
+    clean_ip = sanitize_log_value(payload.source_ip, 64) if payload.source_ip else None
+    clean_proc = sanitize_log_value(payload.process, 128) if payload.process else None
+
+    supp = evaluate_suppression(clean_identity, clean_host, now, rules_cfg)
+    stored_identity = pseudonymize_identity(clean_identity)
+    raw_hash = _compute_raw_hash(payload, now.isoformat())
 
     event_row = Event(
         id=event_id,
@@ -73,10 +82,10 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
         source_ts=ensure_utc(payload.source_ts),
         token_id=token.id,
         event_type=payload.event_type,
-        identity=payload.identity,
-        host_id=payload.host_id,
-        source_ip=payload.source_ip,
-        process=payload.process,
+        identity=stored_identity,
+        host_id=clean_host,
+        source_ip=clean_ip,
+        process=clean_proc,
         source=payload.source,
         synthetic=payload.synthetic,
         suppressed=supp.suppressed,
@@ -87,12 +96,11 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     session.add(event_row)
     await session.flush()
 
-    # Load recent events for this identity (up to max rule/incident window = 60 min)
     history_cutoff = now - timedelta(minutes=max(incident_window, 60))
     hist_stmt = (
         select(Event, Honeytoken.category, Honeytoken.status)
         .join(Honeytoken, Honeytoken.id == Event.token_id)
-        .where(Event.identity == payload.identity, Event.ts_utc >= history_cutoff)
+        .where(Event.identity == stored_identity, Event.ts_utc >= history_cutoff)
         .order_by(Event.ts_utc.asc())
     )
     hist_rows = (await session.execute(hist_stmt)).all()
@@ -121,17 +129,16 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
 
     matches = evaluate_all_rules(current_norm, history_norm, rules_cfg, default_cfg)
 
-    # Correlate into existing open/investigating incident if within window
     inc_stmt = (
         select(Incident)
         .where(
-            Incident.identity == payload.identity,
+            Incident.identity == stored_identity,
             Incident.status.in_(["open", "investigating"]),
         )
         .order_by(Incident.last_seen_utc.desc())
     )
     if group_by_host:
-        inc_stmt = inc_stmt.where(Incident.host_id == payload.host_id)
+        inc_stmt = inc_stmt.where(Incident.host_id == clean_host)
     candidate_incident = (await session.execute(inc_stmt.limit(1))).scalar_one_or_none()
 
     incident: Incident | None = None
@@ -141,8 +148,7 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
         if events_correlate(last_seen, now, incident_window_minutes=incident_window):
             incident = candidate_incident
 
-    # Check if identity has any prior resolved/other incident (context multiplier)
-    prior_stmt = select(Incident.id).where(Incident.identity == payload.identity)
+    prior_stmt = select(Incident.id).where(Incident.identity == stored_identity)
     if incident is not None:
         prior_stmt = prior_stmt.where(Incident.id != incident.id)
     has_prior = (await session.execute(prior_stmt.limit(1))).scalar_one_or_none() is not None
@@ -150,8 +156,8 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     if incident is None:
         incident = Incident(
             id=str(uuid4()),
-            identity=payload.identity,
-            host_id=payload.host_id,
+            identity=stored_identity,
+            host_id=clean_host,
             status="open",
             first_seen_utc=now,
             last_seen_utc=now,
@@ -184,7 +190,6 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
         )
     await session.flush()
 
-    # Load all events and rule hits belonging to this incident for full re-scoring
     inc_events_stmt = (
         select(Event, Honeytoken.category, Honeytoken.status)
         .join(IncidentEvent, IncidentEvent.event_id == Event.id)
@@ -212,12 +217,7 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
 
     inc_hits_stmt = select(RuleHit).where(RuleHit.incident_id == incident.id)
     inc_rule_matches = [
-        RuleMatch(
-            rule_id=rh.rule_id,
-            rule_name=rh.rule_name,
-            severity=rh.severity,
-            details={},
-        )
+        RuleMatch(rule_id=rh.rule_id, rule_name=rh.rule_name, severity=rh.severity, details={})
         for rh in (await session.execute(inc_hits_stmt)).scalars().all()
     ]
 
@@ -238,8 +238,8 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
     incident.synthetic = incident.synthetic or payload.synthetic
     incident.explanation_json = json.dumps(score_res.explanation)
     incident.alternative_explanations_json = json.dumps(score_res.alternative_explanations)
-    if payload.host_id and not incident.host_id:
-        incident.host_id = payload.host_id
+    if clean_host and not incident.host_id:
+        incident.host_id = clean_host
 
     session.add(
         RiskAssessment(
@@ -294,13 +294,13 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
             alert.severity = score_res.band.lower()
             alert.title = f"Honeytoken activity on {token.name} ({score_res.band})"
 
-        emit_console_alert(alert.id, alert.title, alert.severity, alert.risk_score, payload.identity)
+        emit_console_alert(alert.id, alert.title, alert.severity, alert.risk_score, stored_identity)
         await send_webhook_alert(
             {
                 "alert_id": alert.id,
                 "incident_id": incident.id,
                 "token_id": token.id,
-                "identity": payload.identity,
+                "identity": stored_identity,
                 "severity": alert.severity,
                 "risk_score": alert.risk_score,
                 "synthetic": payload.synthetic,
@@ -308,6 +308,27 @@ async def ingest_event(session: AsyncSession, payload: EventIngestIn) -> IngestR
         )
 
     await session.commit()
+
+    broadcaster.publish(
+        {
+            "id": event_id,
+            "ts_utc": now.isoformat(),
+            "token_id": token.id,
+            "token_name": token.name,
+            "token_category": token.category,
+            "event_type": payload.event_type,
+            "identity": stored_identity,
+            "host_id": clean_host,
+            "source": payload.source,
+            "synthetic": payload.synthetic,
+            "suppressed": supp.suppressed,
+            "severity_band": score_res.band,
+            "risk_score": score_res.normalized_score,
+            "rules_fired": rules_fired,
+            "incident_id": incident.id,
+            "alert_id": alert_id,
+        }
+    )
 
     return IngestResultOut(
         event_id=event_id,

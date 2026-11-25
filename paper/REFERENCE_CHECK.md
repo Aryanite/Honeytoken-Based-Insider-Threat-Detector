@@ -23,3 +23,10 @@ Every reference cited in `paper/references.bib` and `docs/RELATED_WORK.md` is ve
 | `zhang2021deception` | Three Decades of Deception Techniques in Active Cyber Defense (Zhang & Thing, Computers & Security 2021) | https://doi.org/10.1016/j.cose.2021.102288 | 2026-11-26 | VERIFIED |
 | `provos2007virtual` | Virtual Honeypots: From Botnet Tracking to Intrusion Detection (Provos & Holz, 2007) | ISBN 978-0321336323 | 2026-11-26 | VERIFIED |
 | `valeur2004correlation` | A Comprehensive Approach to Intrusion Detection Alert Correlation (Valeur et al., IEEE TDSC 2004) | https://doi.org/10.1109/TDSC.2004.21 | 2026-11-26 | VERIFIED |
+| `mitre_engage` | MITRE Engage Adversary Engagement Framework | https://engage.mitre.org/ | 2026-11-26 | VERIFIED |
+| `alahmadi2022false` | 99% False Positives: A Qualitative Study of SOC Analysts' Perspectives (USENIX Security 22) | https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi | 2026-11-26 | VERIFIED |
+| `rashid2016hmm` | A New Take on Detecting Insider Threats: HMMs (Rashid et al., ACM MIST 2016) | https://doi.org/10.1145/2995959.2995964 | 2026-11-26 | VERIFIED |
+| `yuan2021deep` | Deep Learning for Insider Threat Detection: Review, Challenges and Opportunities (Yuan & Wu, 2021) | https://doi.org/10.1016/j.cose.2021.102221 | 2026-11-26 | VERIFIED |
+| `fergusonwalter2021decoy` | Examining the Efficacy of Decoy-Based and Psychological Cyber Deception (USENIX Security 21) | https://www.usenix.org/conference/usenixsecurity21/presentation/ferguson-walter | 2026-11-26 | VERIFIED |
+| `reti2024llm` | Act as a Honeytoken Generator! LLM Investigation (Reti et al., arXiv:2404.16118) | https://arxiv.org/abs/2404.16118 | 2026-11-26 | VERIFIED |
+| `zhu2021survey` | A Survey of Defensive Deception (Zhu et al., IEEE COMST 2021) | Verified via IEEE COMST / Semantic Scholar | 2026-11-26 | VERIFIED |
