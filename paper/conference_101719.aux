@@ -1,0 +1,78 @@
+\relax 
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\citation{b1}
+\citation{b2}
+\citation{b3}
+\citation{b5}
+\citation{b6,b11,b12,b14}
+\citation{b14,b15}
+\citation{b10}
+\citation{b8}
+\citation{b13}
+\citation{b4}
+\citation{b9}
+\citation{b7}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background and Related Work}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Honeytokens, Honeywords, and Deception Frameworks}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Insider Threat Telemetry, Correlation, and Baselines}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Threat Model and Platform Scope}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces STRIDE-Lite Threat Model and Mitigations in HITD}}{2}{}\protected@file@percent }
+\newlabel{tab:stride}{{I}{2}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}System Design}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Single-Process Architecture}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Synthetic Token Types, Safety, RBAC, and Audit}{2}{}\protected@file@percent }
+\newlabel{eq:audit}{{1}{2}{}{equation.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Detection, Correlation, and Scoring}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Four Synthetic Non-Functional Token Types and Sensitivity Weights}}{3}{}\protected@file@percent }
+\newlabel{tab:tokens}{{II}{3}{}{table.2}{}}
+\newlabel{eq:raw}{{2}{3}{}{equation.2}{}}
+\newlabel{eq:score}{{3}{3}{}{equation.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Experimental Protocol}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Two Scenario Families, Label Noise, and Split Protocol}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Baselines and Statistical Reporting}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Results}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Held-Out Ablation Across Easy, Hard, and Combined Families}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Per-Scenario Failure Modes and Label Noise}{3}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Held-Out Incident-Level Performance Across Easy, Hard, and Combined Families (Seeds 101--130, Mean $\pm $ SD)}}{4}{}\protected@file@percent }
+\newlabel{tab:incident_results}{{III}{4}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Held-Out Event-Level Metrics (Seeds 101--130, Mean $\pm $ SD)}}{4}{}\protected@file@percent }
+\newlabel{tab:event_results}{{IV}{4}{}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Paired Wilcoxon Tests with Holm Correction (30 Held-Out Seeds)}}{4}{}\protected@file@percent }
+\newlabel{tab:wilcoxon}{{V}{4}{}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Held-out incident $F_1$ across easy, hard, and combined families (30 seeds).}}{4}{}\protected@file@percent }
+\newlabel{fig:ablation}{{1}{4}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Throughput, Latency, Memory, and Storage at 100k Events}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Pooled Precision--Recall curves on combined held-out seeds (101--130).}}{4}{}\protected@file@percent }
+\newlabel{fig:pr_curves}{{2}{4}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Operational alert burden (alerts per 1k events and false alerts/run).}}{4}{}\protected@file@percent }
+\newlabel{fig:alert_volume}{{3}{4}{}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Per-scenario accuracy across easy (S1--S7) and hard (H1--H7) scenarios.}}{5}{}\protected@file@percent }
+\newlabel{fig:scenario_coverage}{{4}{5}{}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Hard-family $F_1$ under 0\%, 5\%, and 10\% flipped label noise.}}{5}{}\protected@file@percent }
+\newlabel{fig:label_noise}{{5}{5}{}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Performance: In-Memory vs.\ Persisted SQLite WAL (1k--100k Events)}}{5}{}\protected@file@percent }
+\newlabel{tab:performance}{{VI}{5}{}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Small Real-Collector Functional Validation}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Throughput (log scale) and end-to-end SQLite WAL tail latency.}}{5}{}\protected@file@percent }
+\newlabel{fig:latency}{{6}{5}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Real-Collector Functional Coverage on Windows~11 (\texttt  {NOT\_RUN} = Unavailable on Host)}}{5}{}\protected@file@percent }
+\newlabel{tab:real_collector}{{VII}{5}{}{table.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Security, Ethics, and Reproducibility}{5}{}\protected@file@percent }
+\bibcite{b1}{1}
+\bibcite{b2}{2}
+\bibcite{b3}{3}
+\bibcite{b4}{4}
+\bibcite{b5}{5}
+\bibcite{b6}{6}
+\bibcite{b7}{7}
+\bibcite{b8}{8}
+\bibcite{b9}{9}
+\bibcite{b10}{10}
+\bibcite{b11}{11}
+\bibcite{b12}{12}
+\bibcite{b13}{13}
+\bibcite{b14}{14}
+\bibcite{b15}{15}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Threats to Validity, Limitations, and Conclusion}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
+\gdef \@abspage@last{6}
