@@ -130,7 +130,32 @@ export function App() {
     if (!user) return;
     void refreshShellStats();
     const id = setInterval(() => void refreshShellStats(), 10000);
-    return () => clearInterval(id);
+
+    const sseUrl = `/api/v1/events/stream?token=${encodeURIComponent(user.token)}`;
+    const es = new EventSource(sseUrl);
+    es.addEventListener('live_event', (msg) => {
+      try {
+        const parsed = JSON.parse((msg as MessageEvent).data) as {
+          alert_id?: string | null;
+          token_name?: string;
+          identity?: string;
+          suppressed?: boolean;
+        };
+        void refreshShellStats();
+        if (parsed.alert_id && !parsed.suppressed) {
+          toast.warning(
+            `Live Alert: ${parsed.token_name || 'Honeytoken'} touched by ${parsed.identity || 'unknown'}`,
+          );
+        }
+      } catch {
+        // ignore parse errors
+      }
+    });
+
+    return () => {
+      clearInterval(id);
+      es.close();
+    };
   }, [user, refreshShellStats]);
 
   const handleSummaryChange = useCallback((s: AnalyticsSummary) => {

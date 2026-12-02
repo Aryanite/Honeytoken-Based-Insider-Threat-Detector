@@ -44,8 +44,26 @@ export function AlertsPage({
   useEffect(() => {
     void load();
     const id = setInterval(() => void load(), 6000);
-    return () => clearInterval(id);
-  }, [load]);
+
+    const sseUrl = `/api/v1/events/stream?token=${encodeURIComponent(user.token)}`;
+    const es = new EventSource(sseUrl);
+    es.addEventListener('live_event', (msg) => {
+      try {
+        const parsed = JSON.parse((msg as MessageEvent).data) as { alert_id?: string | null };
+        if (parsed.alert_id) {
+          void load();
+          onAlertsChanged?.();
+        }
+      } catch {
+        // ignore parse errors
+      }
+    });
+
+    return () => {
+      clearInterval(id);
+      es.close();
+    };
+  }, [load, user.token, onAlertsChanged]);
 
   const counts = useMemo(() => {
     const c = { all: alerts.length, open: 0, acknowledged: 0, resolved: 0, false_positive: 0 };

@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,7 +20,7 @@ from app.core.config import get_settings
 from app.core.logging import configure_logging, sanitize_log_value
 from app.core.security import hash_password
 from app.core.time import utc_now
-from app.db.models import User
+from app.db.models import Deployment, Honeytoken, User
 from app.db.session import create_engine_and_sessionmaker, init_db
 from app.schemas import EventIngestIn
 from app.services.audit_service import append_audit_entry
@@ -77,6 +78,31 @@ async def lifespan(app: FastAPI):
     loop = asyncio.get_running_loop()
     queue: asyncio.Queue[EventIngestIn] = asyncio.Queue()
     registry = SandboxWatchRegistry()
+
+    # Re-register active filesystem deployments so watchdog watches them across restarts
+    async with session_maker() as session:
+        active_deps = (
+            await session.execute(
+                select(Deployment)
+                .join(Honeytoken, Honeytoken.id == Deployment.token_id)
+                .where(
+                    Deployment.target_type == "filesystem",
+                    Deployment.status == "active",
+                    Honeytoken.status == "active",
+                )
+            )
+        ).scalars().all()
+        for dep in active_deps:
+            p = Path(dep.target_path)
+            if p.exists():
+                st = p.stat()
+                registry.register(
+                    p,
+                    dep.token_id,
+                    dep.host_id,
+                    dep.assigned_identity,
+                    deploy_stat=(st.st_mtime_ns, st.st_size),
+                )
 
     app.state.ingest_queue = queue
     app.state.watch_registry = registry

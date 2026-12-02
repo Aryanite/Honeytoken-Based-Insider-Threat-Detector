@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Drive — Corporate Workspace</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.22);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --surface-hover: #1a2334;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #a5b4fc;
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --code-bg: #030712;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .header-left { display: flex; align-items: center; gap: 24px; flex: 1; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 185px; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 14px; font-weight: 600; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+
+    .search-wrap { position: relative; max-width: 420px; width: 100%; }
+    .search-wrap svg {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-subtle); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; padding: 7px 14px 7px 34px; font-size: 13px;
+      background: var(--surface-alt); border: 1px solid transparent; border-radius: 8px;
+      outline: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus { background: var(--surface); border-color: var(--accent); }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); border: 1px solid var(--border); background: var(--surface);
+    }
+    .icon-btn:hover { background: var(--surface-alt); color: var(--text); }
+
+    .profile-wrap { position: relative; }
+    .profile-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 5px 10px; border-radius: 8px;
+    }
+    .profile-btn:hover { background: var(--surface-alt); }
+    .avatar {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+      font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .profile-meta { text-align: left; }
+    .profile-name { font-size: 12px; font-weight: 600; line-height: 1.1; }
+    .profile-role { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+    .dropdown {
+      position: absolute; right: 0; top: calc(100% + 6px); width: 260px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: var(--shadow-lg); padding: 6px; z-index: 50;
+    }
+    .dropdown-label {
+      padding: 6px 10px; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle);
+    }
+    .dropdown-item {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      display: block;
+    }
+    .dropdown-item:hover { background: var(--surface-alt); }
+    .dropdown-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+    /* Layout */
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    aside {
+      width: 224px; background: var(--surface); border-right: 1px solid var(--border);
+      padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between;
+      flex-shrink: 0; overflow-y: auto;
+    }
+    .nav-group { margin-bottom: 20px; }
+    .nav-label {
+      padding: 0 10px 6px; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle);
+    }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      color: var(--text-muted); margin-bottom: 2px;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .nav-btn-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-btn-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-count { font-size: 11px; color: var(--text-subtle); }
+
+    .storage-box {
+      padding: 10px; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 11px; color: var(--text-muted);
+    }
+    .storage-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .progress { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 14%; background: var(--accent); border-radius: 999px; }
+
+    main { flex: 1; overflow-y: auto; padding: 24px; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+    .breadcrumb { font-size: 12px; color: var(--text-subtle); }
+    .page-title { font-size: 20px; font-weight: 600; margin-top: 2px; }
+    .sort-box { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+    .select-sm {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 8px; font-size: 12px; outline: none;
+    }
+
+    /* Quick folder cards */
+    .folder-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .folder-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: left; box-shadow: var(--shadow);
+      transition: border-color 0.12s, transform 0.12s;
+    }
+    .folder-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .folder-card-title { font-size: 12px; font-weight: 600; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .folder-card-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+
+    /* Tables & Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      padding: 10px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: var(--surface-hover); }
+
+    .file-cell { display: flex; align-items: center; gap: 12px; }
+    .file-badge {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .badge-csv { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+    .badge-cfg { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+    .badge-doc { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+    .file-name { font-weight: 500; }
+    .file-folder { font-size: 11px; color: var(--text-subtle); }
+    .text-right { text-align: right; }
+    .text-muted { color: var(--text-muted); font-size: 12px; }
+
+    /* Tabs & Buttons */
+    .seg-tabs {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 3px; gap: 3px;
+    }
+    .seg-tab { padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+    .seg-tab.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { color: var(--danger); border-color: var(--danger-border); background: var(--surface); }
+    .btn-danger:hover { background: var(--danger-soft); }
+    .btn-soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+
+    /* Services grid */
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--surface-alt); color: var(--text-muted); }
+    .status-ok { font-size: 11px; font-weight: 500; color: #10b981; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55);
+      z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow-lg); width: 100%; max-width: 880px; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-body { padding: 20px; overflow: auto; flex: 1; }
+    .modal-foot {
+      padding: 12px 20px; border-top: 1px solid var(--border); background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .code-box {
+      background: var(--code-bg); color: var(--code-text); border-radius: 12px;
+      padding: 16px; overflow-x: auto; font-size: 12px; line-height: 1.6;
+    }
+    .code-line { display: flex; }
+    .code-ln { width: 34px; flex-shrink: 0; color: #64748b; text-align: right; padding-right: 14px; user-select: none; }
+    .editor-area {
+      width: 100%; height: 52vh; padding: 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); font-size: 12px; outline: none; resize: vertical;
+    }
+    .editor-area:focus { border-color: var(--accent); }
+    .csv-wrap { border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; }
+    .csv-wrap th, .csv-wrap td { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
+    .doc-view h1 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .doc-view h2 { font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+    .doc-view li { margin-left: 20px; margin-bottom: 4px; }
+    .doc-view code { background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; font-size: 12px; }
+    .plain-pre {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; font-size: 12px; white-space: pre-wrap; line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Northstar Drive</div>
+          <div class="brand-sub">northstar.internal</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search files, folders, or owners..." oninput="renderFiles()" />
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark / Light Mode" id="themeBtn">
+        <svg id="themeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <div class="profile-wrap">
+        <button class="profile-btn" onclick="toggleProfileMenu()">
+          <div id="avatarBadge" class="avatar">MV</div>
+          <div class="profile-meta">
+            <div id="profileName" class="profile-name">Marcus Vance</div>
+            <div id="profileRole" class="profile-role">Finance Analyst · corp-lt-402</div>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="profileMenu" class="dropdown hidden">
+          <div class="dropdown-label">Switch Account</div>
+          <button class="dropdown-item" onclick="setUser('marcus.vance','corp-lt-402','Marcus Vance','Finance Analyst','MV')">
+            <div style="font-weight:600">Marcus Vance</div>
+            <div class="text-muted">Finance Analyst (corp-lt-402)</div>
+          </button>
+          <button class="dropdown-item" onclick="setUser('elena.rostova','contractor-mbp-09','Elena Rostova','External Contractor','ER')">
+            <div style="font-weight:600">Elena Rostova</div>
+            <div class="text-muted">External Contractor (contractor-mbp-09)</div>
+          </button>
+          <button class="dropdown-item" onclick="setUser('svc-backup','backup-runner-01','svc-backup','Automated Backup','SB')">
+            <div style="font-weight:600">svc-backup</div>
+            <div class="text-muted">Allowlisted Backup (backup-runner-01)</div>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="resetDemo()">Restore Default Files</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside>
+      <div>
+        <div class="nav-group">
+          <div class="nav-label">Workspace</div>
+          <button onclick="switchTab('drive','all')" id="nav-all" class="nav-btn active">
+            <span class="nav-btn-left">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>All Files</span>
+            </span>
+            <span id="count-all" class="nav-count">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Shared Drives</div>
+          <div id="folderNav"></div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Company Apps</div>
+          <button onclick="switchTab('crm')" id="nav-crm" class="nav-btn">
+            <span class="nav-btn-left">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Client Directory</span>
+            </span>
+          </button>
+          <button onclick="switchTab('services')" id="nav-services" class="nav-btn">
+            <span class="nav-btn-left">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>Internal Services</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="storage-box">
+        <div class="storage-row"><span>Storage</span><span>14.2 GB / 100 GB</span></div>
+        <div class="progress"><div class="progress-bar"></div></div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- DRIVE -->
+      <div id="view-drive" class="container">
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb">Shared Drives <span id="breadcrumbFolder"></span></div>
+            <h1 id="driveTitle" class="page-title">All Shared Files</h1>
+          </div>
+          <div class="sort-box">
+            <span>Sort by:</span>
+            <select id="sortSelect" class="select-sm" onchange="renderFiles()">
+              <option value="name">Name</option>
+              <option value="size">Size</option>
+              <option value="folder">Folder</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quickFolders" class="folder-grid"></div>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Owner</th>
+                <th>Last Modified</th>
+                <th class="text-right">Size</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fileTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CRM -->
+      <div id="view-crm" class="container hidden">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Client &amp; Account Directory</h1>
+            <div class="breadcrumb">Internal CRM lookup for active and archived enterprise accounts</div>
+          </div>
+          <div class="seg-tabs">
+            <button onclick="setCrmFilter('active')" id="crm-tab-active" class="seg-tab active">Active Accounts</button>
+            <button onclick="setCrmFilter('archived')" id="crm-tab-archived" class="seg-tab">Archived / Restricted</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Account ID</th>
+                <th>Client / Holder</th>
+                <th>Tier</th>
+                <th>Account Manager</th>
+                <th class="text-right">Record</th>
+              </tr>
+            </thead>
+            <tbody id="crmTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="crmRecordCard" class="card hidden" style="padding: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:14px;">Account Record Details</strong>
+            <button class="btn" onclick="document.getElementById('crmRecordCard').classList.add('hidden')">Close</button>
+          </div>
+          <div id="crmRecordBody" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div id="view-services" class="container hidden">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Internal Engineering &amp; Admin Services</h1>
+            <div class="breadcrumb">Authorized corporate portals and infrastructure endpoints</div>
+          </div>
+        </div>
+        <div id="servicesGrid" class="services-grid"></div>
+        <div id="serviceOutput" class="card hidden" style="padding:16px; margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="serviceOutputTitle"></strong>
+            <button class="btn" onclick="document.getElementById('serviceOutput').classList.add('hidden')">Dismiss</button>
+          </div>
+          <pre id="serviceOutputBody" class="code-box mono"></pre>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- File Preview & Edit Modal -->
+  <div id="fileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="file-cell" style="min-width:0;">
+          <div id="modalIcon"></div>
+          <div style="min-width:0;">
+            <div id="modalFileName" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+            <div id="modalMeta" class="text-muted"></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+          <button id="toggleEditBtn" class="btn" onclick="toggleEditMode()">Edit File</button>
+          <button class="btn" onclick="downloadCurrent()">Download</button>
+          <button class="btn" onclick="renameCurrent()">Rename</button>
+          <button class="btn btn-danger" onclick="deleteCurrent()">Delete</button>
+          <button class="icon-btn" onclick="closeModal()" title="Close">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalEditFooter" class="modal-foot hidden">
+        <span class="text-muted">Changes are written directly to the shared drive.</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="toggleEditMode(false)">Cancel</button>
+          <button class="btn btn-primary" onclick="saveCurrent()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const FOLDER_LABELS = {
+      company: 'Company Wide',
+      finance: 'Finance',
+      hr: 'Human Resources',
+      it_ops: 'Engineering & IT',
+      strategy: 'Strategy & Legal',
+    };
+
+    const CRM_ACCOUNTS = [
+      { id: 'ACCT-10241', name: 'Acme Logistics Group', tier: 'Enterprise', owner: 'Sarah Chen', status: 'active', email: 'ops@acmelogistics.invalid', rev: '$148,000/yr' },
+      { id: 'ACCT-10489', name: 'BlueRidge Health Systems', tier: 'Enterprise', owner: 'David Kim', status: 'active', email: 'billing@blueridge.invalid', rev: '$210,500/yr' },
+      { id: 'ACCT-10912', name: 'Summit Retail Partners', tier: 'Growth', owner: 'Marcus Vance', status: 'active', email: 'it@summitretail.invalid', rev: '$54,000/yr' },
+      { id: 'ACCT-48291', name: 'Harrington, Arthur (Legacy Vault)', tier: 'VIP Private Banking', owner: 'Executive Desk', status: 'archived', isDecoy: true },
+    ];
+
+    const SERVICES = [
+      { name: 'Engineering Wiki', desc: 'Confluence architecture docs & RFCs', status: 'Healthy · 99.98%', tag: 'Docs', url: 'https://wiki.northstar.internal' },
+      { name: 'CI/CD Build Pipeline', desc: 'GitHub Actions & staging deployments', status: 'Healthy · 4 runners idle', tag: 'DevOps', url: 'https://ci.northstar.internal' },
+      { name: 'Cloud Billing Console', desc: 'Monthly AWS & GCP spend breakdown', status: 'Synced 12m ago', tag: 'Finance', url: 'https://billing.northstar.internal' },
+      { name: 'Legacy Backup Admin Console', desc: 'Internal snapshot & archive recovery endpoint', status: 'Restricted · Internal Only', tag: 'Infrastructure', isDecoy: true },
+      { name: 'Workday HR Portal', desc: 'PTO requests, payroll slips & benefits', status: 'Healthy · SSO Enabled', tag: 'People Ops', url: 'https://hr.northstar.internal' },
+      { name: 'Grafana Telemetry', desc: 'Production API latency & error dashboards', status: 'Healthy · All green', tag: 'Observability', url: 'https://metrics.northstar.internal' },
+    ];
+
+    let allFiles = [];
+    let currentFolder = 'all';
+    let currentTab = 'drive';
+    let crmFilter = 'active';
+    let activeFile = null;
+    let activeContent = '';
+    let isEditing = false;
+    let currentActor = { identity: 'marcus.vance', host_id: 'corp-lt-402' };
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('northstar-theme', t);
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = t === 'dark'
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem('northstar-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById('profileMenu').classList.toggle('hidden');
+    }
+
+    function setUser(identity, host_id, name, role, initials) {
+      currentActor = { identity, host_id };
+      document.getElementById('profileName').textContent = name;
+      document.getElementById('profileRole').textContent = `${role} · ${host_id}`;
+      document.getElementById('avatarBadge').textContent = initials;
+      document.getElementById('profileMenu').classList.add('hidden');
+      showToast(`Signed in as ${name}`);
+    }
+
+    function fileIcon(ext) {
+      if (ext === 'csv') return `<span class="file-badge badge-csv"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16m6-16v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg></span>`;
+      if (ext === 'env' || ext === 'pem' || ext === 'yml') return `<span class="file-badge badge-cfg"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></span>`;
+      return `<span class="file-badge badge-doc"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>`;
+    }
+
+    function formatSize(b) { return b < 1024 ? b + ' B' : (b / 1024).toFixed(1) + ' KB'; }
+
+    async function loadFiles() {
+      const res = await fetch('/api/files');
+      allFiles = await res.json();
+      document.getElementById('count-all').textContent = allFiles.length;
+      renderSidebarFolders();
+      renderQuickFolders();
+      renderFiles();
+    }
+
+    function renderSidebarFolders() {
+      const folders = [...new Set(allFiles.map(f => f.folder))];
+      document.getElementById('folderNav').innerHTML = folders.map(f => {
+        const active = currentTab === 'drive' && currentFolder === f;
+        const count = allFiles.filter(x => x.folder === f).length;
+        return `
+          <button onclick="switchTab('drive','${f}')" class="nav-btn ${active ? 'active' : ''}">
+            <span class="nav-btn-left">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+              <span>${FOLDER_LABELS[f] || f}</span>
+            </span>
+            <span class="nav-count">${count}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderQuickFolders() {
+      const box = document.getElementById('quickFolders');
+      if (currentFolder !== 'all' || document.getElementById('searchInput').value.trim()) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const folders = [...new Set(allFiles.map(f => f.folder))];
+      box.innerHTML = folders.map(f => {
+        const count = allFiles.filter(x => x.folder === f).length;
+        return `
+          <button onclick="switchTab('drive','${f}')" class="folder-card">
+            <svg width="22" height="22" style="color:var(--accent)" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+            <div class="folder-card-title">${FOLDER_LABELS[f] || f}</div>
+            <div class="folder-card-sub">${count} files</div>
+          </button>`;
+      }).join('');
+    }
+
+    function switchTab(tab, folder = 'all') {
+      currentTab = tab;
+      if (tab === 'drive') currentFolder = folder;
+      document.getElementById('view-drive').classList.toggle('hidden', tab !== 'drive');
+      document.getElementById('view-crm').classList.toggle('hidden', tab !== 'crm');
+      document.getElementById('view-services').classList.toggle('hidden', tab !== 'services');
+
+      document.getElementById('nav-all').classList.toggle('active', tab === 'drive' && currentFolder === 'all');
+      document.getElementById('nav-crm').classList.toggle('active', tab === 'crm');
+      document.getElementById('nav-services').classList.toggle('active', tab === 'services');
+
+      renderSidebarFolders();
+      if (tab === 'drive') {
+        document.getElementById('driveTitle').textContent = currentFolder === 'all' ? 'All Shared Files' : (FOLDER_LABELS[currentFolder] || currentFolder);
+        document.getElementById('breadcrumbFolder').textContent = currentFolder === 'all' ? '' : ` / ${FOLDER_LABELS[currentFolder] || currentFolder}`;
+        renderQuickFolders();
+        renderFiles();
+      } else if (tab === 'crm') {
+        renderCrm();
+      } else if (tab === 'services') {
+        renderServices();
+      }
+    }
+
+    function renderFiles() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+      renderQuickFolders();
+
+      let items = allFiles.filter(f => currentFolder === 'all' || f.folder === currentFolder);
+      if (q) items = items.filter(f => f.name.toLowerCase().includes(q) || f.owner.toLowerCase().includes(q) || f.folder.toLowerCase().includes(q));
+      items.sort((a, b) => sortBy === 'size' ? b.size - a.size : sortBy === 'folder' ? a.folder.localeCompare(b.folder) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+
+      const tbody = document.getElementById('fileTableBody');
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:36px; text-align:center; color:var(--text-subtle);">No matching files found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map(f => `
+        <tr class="clickable" onclick="openFile('${f.path}')">
+          <td>
+            <div class="file-cell">
+              ${fileIcon(f.ext)}
+              <div>
+                <div class="file-name">${f.name}</div>
+                <div class="file-folder">${FOLDER_LABELS[f.folder] || f.folder}</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-muted">${f.owner}</td>
+          <td class="text-muted">${f.modified}</td>
+          <td class="text-muted text-right">${formatSize(f.size)}</td>
+          <td class="text-right" onclick="event.stopPropagation()">
+            <button class="btn" onclick="downloadPath('${f.path}')" title="Download">Download</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function renderFormattedContent(file, content) {
+      if (file.ext === 'csv') {
+        const lines = content.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
+        if (lines.length >= 2) {
+          const rows = lines.map(l => l.split(','));
+          return `
+            <div class="csv-wrap">
+              <table>
+                <thead><tr>${rows[0].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                <tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>`;
+        }
+      }
+      if (file.ext === 'env' || file.ext === 'pem' || file.ext === 'yml') {
+        const lines = content.split(/\r?\n/).map((line, i) =>
+          `<div class="code-line"><span class="code-ln">${i+1}</span><span style="white-space:pre-wrap; word-break:break-all;">${escapeHtml(line)}</span></div>`
+        ).join('');
+        return `<div class="code-box mono">${lines}</div>`;
+      }
+      if (file.ext === 'md') {
+        const html = escapeHtml(content)
+          .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+          .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/`(.*?)`/g, '<code class="mono">$1</code>')
+          .replace(/^- (.*)$/gm, '<li>$1</li>')
+          .replace(/\n\n/g, '<div style="height:8px"></div>');
+        return `<div class="doc-view">${html}</div>`;
+      }
+      return `<pre class="plain-pre mono">${escapeHtml(content)}</pre>`;
+    }
+
+    async function openFile(path) {
+      const file = allFiles.find(f => f.path === path);
+      if (!file) return;
+      const res = await fetch(`/api/files/read?path=${encodeURIComponent(path)}&identity=${encodeURIComponent(currentActor.identity)}&host_id=${encodeURIComponent(currentActor.host_id)}`);
+      if (!res.ok) { showToast('Failed to open file'); return; }
+      const data = await res.json();
+      activeFile = file;
+      activeContent = data.content;
+      isEditing = false;
+
+      document.getElementById('modalIcon').innerHTML = fileIcon(file.ext);
+      document.getElementById('modalFileName').textContent = file.name;
+      document.getElementById('modalMeta').textContent = `${FOLDER_LABELS[file.folder] || file.folder} · ${file.owner} · ${formatSize(file.size)}`;
+      document.getElementById('modalBody').innerHTML = renderFormattedContent(file, activeContent);
+      document.getElementById('modalEditFooter').classList.add('hidden');
+      document.getElementById('toggleEditBtn').textContent = 'Edit File';
+      document.getElementById('fileModal').classList.remove('hidden');
+    }
+
+    function toggleEditMode(force) {
+      isEditing = force !== undefined ? force : !isEditing;
+      if (isEditing) {
+        document.getElementById('modalBody').innerHTML = `<textarea id="modalEditor" class="editor-area mono">${escapeHtml(activeContent)}</textarea>`;
+        document.getElementById('modalEditFooter').classList.remove('hidden');
+        document.getElementById('toggleEditBtn').textContent = 'Preview';
+      } else {
+        document.getElementById('modalBody').innerHTML = renderFormattedContent(activeFile, activeContent);
+        document.getElementById('modalEditFooter').classList.add('hidden');
+        document.getElementById('toggleEditBtn').textContent = 'Edit File';
+      }
+    }
+
+    async function saveCurrent() {
+      const newVal = document.getElementById('modalEditor').value;
+      await fetch('/api/files/write', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: activeFile.path, content: newVal }),
+      });
+      activeContent = newVal;
+      toggleEditMode(false);
+      await loadFiles();
+      showToast(`Saved ${activeFile.name}`);
+    }
+
+    function downloadPath(path) {
+      window.location.href = `/api/files/download?path=${encodeURIComponent(path)}&identity=${encodeURIComponent(currentActor.identity)}&host_id=${encodeURIComponent(currentActor.host_id)}`;
+    }
+    function downloadCurrent() { if (activeFile) downloadPath(activeFile.path); }
+
+    async function renameCurrent() {
+      if (!activeFile) return;
+      const newName = prompt('Enter new filename:', activeFile.name);
+      if (!newName || newName === activeFile.name) return;
+      const res = await fetch('/api/files/rename', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: activeFile.path, new_name: newName }),
+      });
+      const data = await res.json();
+      await loadFiles();
+      closeModal();
+      showToast(`Renamed to ${data.path.split('/').pop()}`);
+    }
+
+    async function deleteCurrent() {
+      if (!activeFile) return;
+      if (!confirm(`Delete ${activeFile.name} permanently?`)) return;
+      await fetch('/api/files/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: activeFile.path }),
+      });
+      const deletedName = activeFile.name;
+      closeModal();
+      await loadFiles();
+      showToast(`Deleted ${deletedName}`);
+    }
+
+    function closeModal() {
+      document.getElementById('fileModal').classList.add('hidden');
+      activeFile = null;
+    }
+
+    function setCrmFilter(f) {
+      crmFilter = f;
+      document.getElementById('crm-tab-active').classList.toggle('active', f === 'active');
+      document.getElementById('crm-tab-archived').classList.toggle('active', f === 'archived');
+      document.getElementById('crmRecordCard').classList.add('hidden');
+      renderCrm();
+    }
+
+    function renderCrm() {
+      const rows = CRM_ACCOUNTS.filter(a => a.status === crmFilter);
+      document.getElementById('crmTableBody').innerHTML = rows.map(a => `
+        <tr>
+          <td class="mono text-muted">${a.id}</td>
+          <td style="font-weight:500;">${a.name}</td>
+          <td class="text-muted">${a.tier}</td>
+          <td class="text-muted">${a.owner}</td>
+          <td class="text-right"><button class="btn btn-soft" onclick="openCrmRecord('${a.id}')">View Record</button></td>
+        </tr>`).join('');
+    }
+
+    async function openCrmRecord(id) {
+      const acc = CRM_ACCOUNTS.find(a => a.id === id);
+      if (!acc) return;
+      const card = document.getElementById('crmRecordCard');
+      const body = document.getElementById('crmRecordBody');
+      if (acc.isDecoy) {
+        const res = await fetch('/api/tools/db-query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentActor),
+        });
+        const data = await res.json();
+        body.innerHTML = `
+          <div><div class="text-muted">Account ID</div><div style="font-weight:600">${data.account_id}</div></div>
+          <div><div class="text-muted">Holder</div><div style="font-weight:600">${data.name}</div></div>
+          <div><div class="text-muted">Tier</div><div>${data.tier}</div></div>
+          <div><div class="text-muted">Tax Identifier</div><div class="mono text-muted">${data.tax_id}</div></div>`;
+      } else {
+        body.innerHTML = `
+          <div><div class="text-muted">Account ID</div><div style="font-weight:600">${acc.id}</div></div>
+          <div><div class="text-muted">Company</div><div style="font-weight:600">${acc.name}</div></div>
+          <div><div class="text-muted">Billing Contact</div><div>${acc.email}</div></div>
+          <div><div class="text-muted">Annual Contract</div><div>${acc.rev}</div></div>`;
+      }
+      card.classList.remove('hidden');
+    }
+
+    function renderServices() {
+      document.getElementById('servicesGrid').innerHTML = SERVICES.map((s, idx) => `
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <span class="tag">${s.tag}</span>
+              <span class="status-ok">${s.status}</span>
+            </div>
+            <div style="font-weight:600; margin-bottom:4px;">${s.name}</div>
+            <div class="text-muted">${s.desc}</div>
+          </div>
+          <button class="btn" style="margin-top:14px; width:100%;" onclick="openService(${idx})">Launch Service</button>
+        </div>`).join('');
+    }
+
+    async function openService(idx) {
+      const s = SERVICES[idx];
+      const box = document.getElementById('serviceOutput');
+      document.getElementById('serviceOutputTitle').textContent = s.name;
+      if (s.isDecoy) {
+        const res = await fetch('/api/tools/web-decoy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentActor),
+        });
+        const data = await res.json();
+        document.getElementById('serviceOutputBody').textContent = JSON.stringify(data, null, 2);
+      } else {
+        document.getElementById('serviceOutputBody').textContent = JSON.stringify({ service: s.name, endpoint: s.url, status: s.status, sso: 'Verified' }, null, 2);
+      }
+      box.classList.remove('hidden');
+    }
+
+    async function resetDemo() {
+      document.getElementById('profileMenu').classList.add('hidden');
+      await fetch('/api/demo/reset', { method: 'POST' });
+      await loadFiles();
+      showToast('Default workspace files restored');
+    }
+
+    loadFiles();
+  </script>
+</body>
+</html>
