@@ -1,183 +1,177 @@
-import { FormEvent, useState } from 'react';
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { AuthUser, api } from './api/client';
+import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
+import { Toaster, toast } from 'sonner';
+import {
+  AnalyticsSummary,
+  AuthUser,
+  api,
+  setUnauthorizedHandler,
+} from './api/client';
+import { ThemePreference } from './components/CommandPalette';
+import { Layout } from './components/Layout';
 import { AdminPage } from './pages/AdminPage';
+import { AlertsPage } from './pages/AlertsPage';
 import { HoneytokensPage } from './pages/HoneytokensPage';
 import { IncidentsPage } from './pages/IncidentsPage';
 import { LiveEventsPage } from './pages/LiveEventsPage';
+import { LoginPage } from './pages/LoginPage';
 import { OverviewPage } from './pages/OverviewPage';
 
-function LoginView({ onLogin }: { onLogin: (u: AuthUser) => void }) {
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('');
-  const [showPwd, setShowPwd] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+const AUTH_STORAGE_KEY = 'hitd-auth';
+const THEME_STORAGE_KEY = 'hitd-theme';
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await api.login(username.trim(), password);
-      onLogin({ username: res.username, role: res.role, token: res.access_token });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
-    } finally {
-      setBusy(false);
+function loadStoredUser(): AuthUser | null {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthUser;
+    if (parsed && typeof parsed.token === 'string' && parsed.username && parsed.role) {
+      return parsed;
     }
-  };
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
 
-  return (
-    <main id="main-content" className="mx-auto flex min-h-screen max-w-md items-center px-4">
-      <form
-        onSubmit={handleSubmit}
-        method="POST"
-        aria-labelledby="login-heading"
-        className="surface-card w-full space-y-5 p-6"
-      >
-        <div>
-          <h1 id="login-heading" className="text-2xl font-bold">
-            HITD Sign In
-          </h1>
-          <p className="mt-1 text-sm opacity-75">
-            Honeytoken Insider Threat Detector (Defensive Local Console)
-          </p>
-        </div>
-
-        {error && (
-          <div role="alert" className="rounded border border-red-500 bg-red-500/10 p-3 text-sm">
-            {error}
-          </div>
-        )}
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="login-username" className="text-sm font-medium">
-            Username *
-          </label>
-          <input
-            id="login-username"
-            name="username"
-            type="text"
-            required
-            autoComplete="username"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="rounded border px-3 py-2 min-h-[48px] bg-transparent"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center justify-between">
-            <label htmlFor="login-password" className="text-sm font-medium">
-              Password *
-            </label>
-            <button
-              type="button"
-              aria-pressed={showPwd}
-              onClick={() => setShowPwd((v) => !v)}
-              className="text-xs underline"
-            >
-              {showPwd ? 'Hide password' : 'Show password'}
-            </button>
-          </div>
-          <input
-            id="login-password"
-            name="password"
-            type={showPwd ? 'text' : 'password'}
-            required
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded border px-3 py-2 min-h-[48px] bg-transparent"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded bg-sky-600 py-2.5 text-sm font-semibold text-white min-h-[48px]"
-        >
-          {busy ? 'Signing in...' : 'Sign In'}
-        </button>
-      </form>
-    </main>
-  );
+function loadStoredTheme(): ThemePreference {
+  try {
+    const t = localStorage.getItem(THEME_STORAGE_KEY);
+    if (t === 'light' || t === 'dark' || t === 'system') return t;
+  } catch {
+    // ignore storage errors
+  }
+  return 'system';
 }
 
 export function App() {
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(loadStoredUser);
+  const [theme, setTheme] = useState<ThemePreference>(loadStoredTheme);
+  const [openAlertsCount, setOpenAlertsCount] = useState(0);
+  const [hasSyntheticData, setHasSyntheticData] = useState(false);
 
-  if (!user) {
-    return <LoginView onLogin={setUser} />;
-  }
+  const handleSetTheme = useCallback((next: ThemePreference) => {
+    setTheme(next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+    if (next === 'system') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', next);
+    }
+  }, []);
 
-  const navLinks = [
-    { to: '/', label: 'Overview' },
-    { to: '/honeytokens', label: 'Honeytokens' },
-    { to: '/events', label: 'Live Events' },
-    { to: '/incidents', label: 'Incidents' },
-    ...(user.role === 'admin' ? [{ to: '/admin', label: 'Admin' }] : []),
-  ];
+  const handleLogin = useCallback((nextUser: AuthUser) => {
+    setUser(nextUser);
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(nextUser));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleSignOut = useCallback(() => {
+    setUser(null);
+    setOpenAlertsCount(0);
+    setHasSyntheticData(false);
+    try {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  // Validate stored token on mount & wire 401 auto-logout
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      handleSignOut();
+      toast.error('Session expired — please sign in again.');
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [handleSignOut]);
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    api
+      .me(user.token)
+      .then((me) => {
+        if (!active) return;
+        if (me.username && me.role) {
+          setUser((prev) =>
+            prev ? { ...prev, username: me.username, role: me.role, user_id: me.user_id } : prev,
+          );
+        }
+      })
+      .catch(() => {
+        // 401 handler takes care of expired tokens
+      });
+    return () => {
+      active = false;
+    };
+  }, [user?.token]);
+
+  const refreshShellStats = useCallback(async () => {
+    if (!user) return;
+    try {
+      const s = await api.summary(user.token);
+      setOpenAlertsCount(s.open_alerts);
+      setHasSyntheticData(s.has_synthetic_data);
+    } catch {
+      // ignore transient errors
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+    void refreshShellStats();
+    const id = setInterval(() => void refreshShellStats(), 10000);
+    return () => clearInterval(id);
+  }, [user, refreshShellStats]);
+
+  const handleSummaryChange = useCallback((s: AnalyticsSummary) => {
+    setOpenAlertsCount(s.open_alerts);
+    setHasSyntheticData(s.has_synthetic_data);
+  }, []);
 
   return (
-    <BrowserRouter>
-      <div className="min-h-screen">
-        <a href="#main-content" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
-
-        <header className="surface-card rounded-none border-x-0 border-t-0 px-6 py-3">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-6">
-              <span className="text-lg font-bold tracking-tight">HITD</span>
-              <nav aria-label="Primary" className="flex flex-wrap gap-2">
-                {navLinks.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) =>
-                      `rounded px-3 py-2 text-sm font-medium min-h-[40px] flex items-center ${
-                        isActive ? 'bg-sky-600 text-white' : 'hover:bg-sky-500/10'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </nav>
-            </div>
-
-            <div className="flex items-center gap-3 text-sm">
-              <span>
-                {user.username} (<span className="font-mono">{user.role}</span>)
-              </span>
-              <button
-                type="button"
-                onClick={() => setUser(null)}
-                className="rounded border px-3 py-1.5 text-xs min-h-[36px]"
-              >
-                Sign Out
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl p-6">
-          <Routes>
-            <Route path="/" element={<OverviewPage user={user} />} />
-            <Route path="/honeytokens" element={<HoneytokensPage user={user} />} />
-            <Route path="/events" element={<LiveEventsPage user={user} />} />
-            <Route path="/incidents" element={<IncidentsPage user={user} />} />
-            <Route path="/admin" element={<AdminPage user={user} />} />
-          </Routes>
-        </main>
-      </div>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <Toaster theme={theme} richColors position="bottom-right" />
+      {!user ? (
+        <LoginPage onLogin={handleLogin} />
+      ) : (
+        <BrowserRouter>
+          <Layout
+            user={user}
+            onSignOut={handleSignOut}
+            theme={theme}
+            onSetTheme={handleSetTheme}
+            openAlertsCount={openAlertsCount}
+            hasSyntheticData={hasSyntheticData}
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={<OverviewPage user={user} onSummaryChange={handleSummaryChange} />}
+              />
+              <Route path="/honeytokens" element={<HoneytokensPage user={user} />} />
+              <Route path="/events" element={<LiveEventsPage user={user} />} />
+              <Route
+                path="/alerts"
+                element={<AlertsPage user={user} onAlertsChanged={refreshShellStats} />}
+              />
+              <Route path="/incidents" element={<IncidentsPage user={user} />} />
+              <Route path="/admin" element={<AdminPage user={user} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Layout>
+        </BrowserRouter>
+      )}
+    </MotionConfig>
   );
 }
 
